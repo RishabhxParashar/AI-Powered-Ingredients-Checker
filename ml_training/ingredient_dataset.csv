@@ -1,0 +1,1939 @@
+mode,name,label
+food,whole oats,good
+food,rolled oats,good
+food,steel cut oats,good
+food,oat bran,good
+food,oat beta glucan,good
+food,whole oat flour,good
+food,sprouted oat flour,good
+food,whole wheat flour,good
+food,whole grain wheat,good
+food,whole durum wheat,good
+food,whole grain brown rice,good
+food,brown rice flour,good
+food,wild rice,good
+food,black rice,good
+food,red rice,good
+food,quinoa,good
+food,quinoa flour,good
+food,red quinoa,good
+food,white quinoa,good
+food,amaranth grain,good
+food,amaranth flour,good
+food,millet flour,good
+food,pearl millet,good
+food,finger millet,good
+food,foxtail millet,good
+food,barnyard millet,good
+food,sorghum flour,good
+food,jowar flour,good
+food,bajra flour,good
+food,ragi flour,good
+food,buckwheat flour,good
+food,groats buckwheat,good
+food,hulled barley,good
+food,barley grain,good
+food,whole rye,good
+food,rye flour,good
+food,spelt flour,good
+food,kamut wheat,good
+food,farro grain,good
+food,teff flour,good
+food,freekeh grain,good
+food,bulgur wheat,good
+food,whole cornmeal,good
+food,stone ground cornmeal,good
+food,chickpeas,good
+food,chickpea flour,good
+food,roasted chickpeas,good
+food,garbanzo beans,good
+food,red lentils,good
+food,green lentils,good
+food,black lentils,good
+food,yellow lentils,good
+food,lentil flour,good
+food,lentil protein,good
+food,moong dal,good
+food,green gram,good
+food,black gram,good
+food,urad dal,good
+food,toor dal,good
+food,black beans,good
+food,kidney beans,good
+food,pinto beans,good
+food,navy beans,good
+food,cannellini beans,good
+food,adzuki beans,good
+food,mung beans,good
+food,edamame,good
+food,tempeh,good
+food,tofu,good
+food,pea protein,good
+food,pea protein isolate,good
+food,organic pea protein,good
+food,fava bean protein,good
+food,hemp protein,good
+food,pumpkin seed protein,good
+food,brown rice protein,good
+food,almond protein,good
+food,whey protein isolate,good
+food,whey protein concentrate,good
+food,hydrolyzed whey protein,good
+food,micellar casein,good
+food,greek yogurt,good
+food,plain yogurt,good
+food,skyr yogurt,good
+food,kefir,good
+food,kefir cultures,good
+food,buttermilk,good
+food,cottage cheese,good
+food,paneer,good
+food,whole milk,good
+food,a2 whole milk,good
+food,egg whites,good
+food,whole egg,good
+food,free range egg,good
+food,pasteurized egg yolk,good
+food,live active cultures,good
+food,live probiotic cultures,good
+food,lactobacillus acidophilus,good
+food,lactobacillus rhamnosus,good
+food,lactobacillus casei,good
+food,lactobacillus plantarum,good
+food,lactobacillus reuteri,good
+food,bifidobacterium lactis,good
+food,bifidobacterium longum,good
+food,bifidobacterium breve,good
+food,saccharomyces boulardii,good
+food,bacillus coagulans,good
+food,almonds,good
+food,raw almonds,good
+food,roasted almonds,good
+food,blanched almonds,good
+food,almond butter,good
+food,walnuts,good
+food,raw walnuts,good
+food,walnut butter,good
+food,hazelnuts,good
+food,filberts,good
+food,pecans,good
+food,macadamia nuts,good
+food,cashew nuts,good
+food,raw cashews,good
+food,cashew butter,good
+food,pistachios,good
+food,brazil nuts,good
+food,pine nuts,good
+food,chestnuts,good
+food,peanuts raw,good
+food,roasted peanuts,good
+food,natural peanut butter,good
+food,pumpkin seeds,good
+food,pepitas,good
+food,sunflower seeds,good
+food,chia seeds,good
+food,black chia seeds,good
+food,white chia seeds,good
+food,flaxseed,good
+food,flaxseed meal,good
+food,golden flaxseed,good
+food,ground linseed,good
+food,hemp hearts,good
+food,hemp seeds,good
+food,sesame seeds,good
+food,black sesame seeds,good
+food,tahini,good
+food,poppy seeds,good
+food,watermelon seeds,good
+food,melons seeds,good
+food,basil seeds,good
+food,sabja seeds,good
+food,fenugreek seeds,good
+food,extra virgin olive oil,good
+food,cold pressed olive oil,good
+food,virgin olive oil,good
+food,avocado oil,good
+food,cold pressed avocado oil,good
+food,walnut oil,good
+food,flaxseed oil,good
+food,hemp seed oil,good
+food,sesame oil,good
+food,cold pressed sesame oil,good
+food,extra virgin coconut oil,good
+food,mustard oil cold pressed,good
+food,macadamia nut oil,good
+food,almond oil edible,good
+food,chia seed oil,good
+food,mct oil,good
+food,omega 3 fish oil,good
+food,algae omega 3 oil,good
+food,dha algal oil,good
+food,epa dha oil,good
+food,ghee grass fed,good
+food,apple puree,good
+food,dried apple,good
+food,apple fiber,good
+food,banana puree,good
+food,green banana flour,good
+food,pear puree,good
+food,peach puree,good
+food,mango puree,good
+food,papaya puree,good
+food,guava puree,good
+food,pineapple juice,good
+food,orange juice,good
+food,lemon juice,good
+food,lime juice,good
+food,grapefruit extract,good
+food,pomegranate juice,good
+food,pomegranate arils,good
+food,blueberry powder,good
+food,wild blueberry,good
+food,strawberry powder,good
+food,raspberry powder,good
+food,blackberry puree,good
+food,cranberry dried,good
+food,acai berry powder,good
+food,maqui berry powder,good
+food,elderberry extract,good
+food,acerola cherry,good
+food,amla powder,good
+food,indian gooseberry,good
+food,goji berries,good
+food,mulberries,good
+food,dates,good
+food,medjool dates,good
+food,date paste,good
+food,figs dried,good
+food,prunes,good
+food,raisins,good
+food,apricots dried,good
+food,kiwi puree,good
+food,passion fruit puree,good
+food,coconut water,good
+food,unsweetened coconut flakes,good
+food,spinach powder,good
+food,kale leaf powder,good
+food,broccoli powder,good
+food,cauliflower flour,good
+food,beetroot powder,good
+food,beetroot juice,good
+food,carrot puree,good
+food,carrot juice concentrate,good
+food,sweet potato flour,good
+food,sweet potato puree,good
+food,pumpkin puree,good
+food,butternut squash,good
+food,tomato paste,good
+food,sun dried tomatoes,good
+food,bell pepper powder,good
+food,red cabbage extract,good
+food,moringa leaf powder,good
+food,wheatgrass powder,good
+food,barley grass powder,good
+food,spirulina,good
+food,chlorella,good
+food,seaweed extract,good
+food,nori flakes,good
+food,wakame,good
+food,kelp powder,good
+food,kombu,good
+food,green peas,good
+food,zucchini puree,good
+food,celery powder natural,good
+food,parsley flakes,good
+food,coriander leaves,good
+food,cilantro,good
+food,mint leaves,good
+food,basil leaf,good
+food,oregano,good
+food,thyme,good
+food,rosemary,good
+food,sage leaf,good
+food,dill weed,good
+food,chives,good
+food,turmeric,good
+food,turmeric extract,good
+food,curcumin,good
+food,ginger root,good
+food,dried ginger,good
+food,cinnamon powder,good
+food,ceylon cinnamon,good
+food,cardamom powder,good
+food,cardamom extract,good
+food,clove powder,good
+food,nutmeg,good
+food,mace spice,good
+food,garlic powder,good
+food,roasted garlic,good
+food,onion powder,good
+food,shallot powder,good
+food,black pepper,good
+food,black pepper extract,good
+food,piperine,good
+food,white pepper,good
+food,cayenne pepper,good
+food,paprika powder,good
+food,smoked paprika,good
+food,cumin seeds,good
+food,coriander seeds,good
+food,fennel seeds,good
+food,caraway seeds,good
+food,anise seed,good
+food,star anise,good
+food,saffron extract,good
+food,mustard seeds,good
+food,curry leaves,good
+food,lemongrass,good
+food,ashwagandha root extract,good
+food,tulsi extract,good
+food,holy basil,good
+food,brahmi extract,good
+food,shatavari extract,good
+food,ginseng root extract,good
+food,hibiscus flower,good
+food,chamomile flower,good
+food,green tea extract,good
+food,matcha powder,good
+food,oolong tea extract,good
+food,cocoa nibs,good
+food,raw cacao powder,good
+food,unsweetened cocoa powder,good
+food,vanilla bean extract,good
+food,inulin,good
+food,chicory root fiber,good
+food,fructooligosaccharides,good
+food,galactooligosaccharides,good
+food,psyllium husk,good
+food,acacia fiber,good
+food,oat fiber,good
+food,apple pectin,good
+food,citrus pectin,good
+food,resistant starch,good
+food,resistant dextrin,good
+food,prebiotic fiber,good
+food,bamboo fiber,good
+food,konjac glucomannan,good
+food,beta glucan,good
+food,vitamin a palmitate food,good
+food,beta carotene,good
+food,vitamin b1 thiamine,good
+food,thiamine mononitrate,good
+food,vitamin b2 riboflavin,good
+food,vitamin b3 niacin,good
+food,vitamin b5 pantothenic acid,good
+food,vitamin b6 pyridoxine,good
+food,vitamin b7 biotin,good
+food,vitamin b9 folate,good
+food,methylfolate,good
+food,vitamin b12,good
+food,methylcobalamin,good
+food,vitamin c,good
+food,ascorbic acid,good
+food,vitamin d2,good
+food,vitamin d3,good
+food,cholecalciferol,good
+food,vitamin e,good
+food,d alpha tocopherol,good
+food,vitamin k2,good
+food,calcium carbonate,good
+food,calcium citrate,good
+food,magnesium citrate,good
+food,magnesium glycinate,good
+food,magnesium oxide food,good
+food,zinc gluconate,good
+food,zinc citrate,good
+food,zinc bisglycinate,good
+food,iron fumarate,good
+food,ferrous bisglycinate,good
+food,selenium yeast,good
+food,selenomethionine,good
+food,potassium citrate,good
+food,potassium chloride,good
+food,iodine kelp,good
+food,copper gluconate,good
+food,manganese sulfate food,good
+food,chromium picolinate,good
+food,l glutamine,good
+food,l leucine,good
+food,l isoleucine,good
+food,l valine,good
+food,l arginine,good
+food,l lysine,good
+food,taurine,good
+food,l theanine,good
+food,l carnitine,good
+food,creatine monohydrate,good
+food,collagen peptides,good
+food,electrolyte blend,good
+food,filtered water,good
+food,purified water,good
+food,spring water,good
+food,mineral water,good
+food,rosemary extract,good
+food,mixed tocopherols,good
+food,natural antioxidant extract,good
+food,green tea polyphenols,good
+food,turmeric oleoresin,good
+food,spirulina blue extract,good
+food,hibiscus extract,good
+food,e100,good
+food,ins 100,good
+food,e140,good
+food,ins 140,good
+food,e160a,good
+food,ins 160a,good
+food,e162,good
+food,ins 162,good
+food,e163,good
+food,ins 163,good
+food,e300,good
+food,ins 300,good
+food,e306,good
+food,ins 306,good
+food,e307,good
+food,ins 307,good
+food,e392,good
+food,ins 392,good
+food,e440,good
+food,ins 440,good
+food,citric acid,moderate
+food,e330,moderate
+food,ins 330,moderate
+food,malic acid,moderate
+food,e296,moderate
+food,ins 296,moderate
+food,lactic acid,moderate
+food,e270,moderate
+food,ins 270,moderate
+food,tartaric acid,moderate
+food,e334,moderate
+food,ins 334,moderate
+food,fumaric acid,moderate
+food,e297,moderate
+food,ins 297,moderate
+food,acetic acid,moderate
+food,e260,moderate
+food,ins 260,moderate
+food,phosphoric acid,moderate
+food,e338,moderate
+food,ins 338,moderate
+food,sodium citrate,moderate
+food,e331,moderate
+food,ins 331,moderate
+food,calcium citrate acidity,moderate
+food,sodium acetate,moderate
+food,e262,moderate
+food,ins 262,moderate
+food,potassium tartrate,moderate
+food,cream of tartar,moderate
+food,e336,moderate
+food,ins 336,moderate
+food,glucono delta lactone,moderate
+food,e575,moderate
+food,ins 575,moderate
+food,refined wheat flour,moderate
+food,enriched wheat flour,moderate
+food,bleached wheat flour,moderate
+food,all purpose flour,moderate
+food,white flour,moderate
+food,maida,moderate
+food,white rice flour,moderate
+food,glutinous rice flour,moderate
+food,corn starch,moderate
+food,maize starch,moderate
+food,potato starch,moderate
+food,tapioca starch,moderate
+food,cassava starch,moderate
+food,arrowroot starch,moderate
+food,wheat starch,moderate
+food,modified food starch,moderate
+food,modified corn starch,moderate
+food,modified tapioca starch,moderate
+food,modified potato starch,moderate
+food,modified wheat starch,moderate
+food,acetylated starch,moderate
+food,maltodextrin,moderate
+food,corn maltodextrin,moderate
+food,wheat maltodextrin,moderate
+food,tapioca maltodextrin,moderate
+food,dextrin,moderate
+food,pregelatinized starch,moderate
+food,e1412,moderate
+food,ins 1412,moderate
+food,e1422,moderate
+food,ins 1422,moderate
+food,e1442,moderate
+food,ins 1442,moderate
+food,e1404,moderate
+food,ins 1404,moderate
+food,e1414,moderate
+food,ins 1414,moderate
+food,e1450,moderate
+food,ins 1450,moderate
+food,sugar,moderate
+food,cane sugar,moderate
+food,white sugar,moderate
+food,brown sugar,moderate
+food,raw sugar,moderate
+food,refined sugar,moderate
+food,icing sugar,moderate
+food,powdered sugar,moderate
+food,sucrose,moderate
+food,dextrose,moderate
+food,anhydrous dextrose,moderate
+food,glucose,moderate
+food,glucose syrup,moderate
+food,liquid glucose,moderate
+food,corn syrup solids,moderate
+food,invert sugar,moderate
+food,invert sugar syrup,moderate
+food,golden syrup,moderate
+food,molasses,moderate
+food,caramelized sugar,moderate
+food,barley malt extract,moderate
+food,malt syrup,moderate
+food,rice syrup,moderate
+food,brown rice syrup,moderate
+food,agave nectar,moderate
+food,agave syrup,moderate
+food,maple syrup,moderate
+food,honey,moderate
+food,honey powder,moderate
+food,jaggery,moderate
+food,jaggery powder,moderate
+food,coconut sugar,moderate
+food,palm sugar,moderate
+food,date syrup,moderate
+food,fructose,moderate
+food,crystalline fructose,moderate
+food,maltose,moderate
+food,lactose,moderate
+food,trehalose,moderate
+food,galactose,moderate
+food,turbinado sugar,moderate
+food,demerara sugar,moderate
+food,muscovado sugar,moderate
+food,sorbitol,moderate
+food,e420,moderate
+food,ins 420,moderate
+food,mannitol,moderate
+food,e421,moderate
+food,ins 421,moderate
+food,xylitol,moderate
+food,e967,moderate
+food,ins 967,moderate
+food,maltitol,moderate
+food,e965,moderate
+food,ins 965,moderate
+food,erythritol,moderate
+food,e968,moderate
+food,ins 968,moderate
+food,isomalt,moderate
+food,e953,moderate
+food,ins 953,moderate
+food,lactitol,moderate
+food,e966,moderate
+food,ins 966,moderate
+food,polyglycitol syrup,moderate
+food,allulose,moderate
+food,sucralose,moderate
+food,e955,moderate
+food,ins 955,moderate
+food,acesulfame potassium,moderate
+food,ace k,moderate
+food,e950,moderate
+food,ins 950,moderate
+food,stevia leaf extract,moderate
+food,steviol glycosides,moderate
+food,e960,moderate
+food,ins 960,moderate
+food,reb a,moderate
+food,monk fruit extract,moderate
+food,mogrosides,moderate
+food,thaumatin,moderate
+food,e957,moderate
+food,ins 957,moderate
+food,salt,moderate
+food,table salt,moderate
+food,iodized salt,moderate
+food,sea salt,moderate
+food,rock salt,moderate
+food,pink himalayan salt,moderate
+food,black salt,moderate
+food,sodium chloride,moderate
+food,low sodium salt,moderate
+food,sodium bicarbonate,moderate
+food,baking soda,moderate
+food,e500,moderate
+food,ins 500,moderate
+food,baking powder,moderate
+food,ammonium bicarbonate,moderate
+food,e503,moderate
+food,ins 503,moderate
+food,sodium acid pyrophosphate,moderate
+food,e450,moderate
+food,ins 450,moderate
+food,disodium phosphate,moderate
+food,e339,moderate
+food,ins 339,moderate
+food,trisodium phosphate,moderate
+food,tetrasodium pyrophosphate,moderate
+food,sodium hexametaphosphate,moderate
+food,e452,moderate
+food,ins 452,moderate
+food,tricalcium phosphate,moderate
+food,e341,moderate
+food,ins 341,moderate
+food,dipotassium phosphate,moderate
+food,e340,moderate
+food,ins 340,moderate
+food,sodium tripolyphosphate,moderate
+food,calcium chloride,moderate
+food,e509,moderate
+food,ins 509,moderate
+food,calcium sulfate,moderate
+food,e516,moderate
+food,ins 516,moderate
+food,magnesium carbonate,moderate
+food,e504,moderate
+food,ins 504,moderate
+food,silicon dioxide anticaking,moderate
+food,e551,moderate
+food,ins 551,moderate
+food,sodium aluminosilicate,moderate
+food,soy lecithin,moderate
+food,sunflower lecithin,moderate
+food,lecithin,moderate
+food,rapeseed lecithin,moderate
+food,e322,moderate
+food,ins 322,moderate
+food,mono and diglycerides,moderate
+food,mono and diglycerides of fatty acids,moderate
+food,e471,moderate
+food,ins 471,moderate
+food,diacetyl tartaric acid esters,moderate
+food,datem,moderate
+food,e472e,moderate
+food,ins 472e,moderate
+food,e472b,moderate
+food,ins 472b,moderate
+food,sodium stearoyl lactylate,moderate
+food,e481,moderate
+food,ins 481,moderate
+food,calcium stearoyl lactylate,moderate
+food,e482,moderate
+food,ins 482,moderate
+food,polyglycerol polyricinoleate,moderate
+food,pgpr,moderate
+food,e476,moderate
+food,ins 476,moderate
+food,sorbitan monostearate,moderate
+food,e491,moderate
+food,ins 491,moderate
+food,sorbitan tristearate,moderate
+food,e492,moderate
+food,ins 492,moderate
+food,sucrose esters of fatty acids,moderate
+food,e473,moderate
+food,ins 473,moderate
+food,propylene glycol esters,moderate
+food,e477,moderate
+food,ins 477,moderate
+food,polysorbate 60 food,moderate
+food,e435,moderate
+food,ins 435,moderate
+food,polydextrose,moderate
+food,e1200,moderate
+food,ins 1200,moderate
+food,microcrystalline cellulose,moderate
+food,e460,moderate
+food,ins 460,moderate
+food,hydroxypropyl methylcellulose,moderate
+food,hpmc,moderate
+food,e464,moderate
+food,ins 464,moderate
+food,methylcellulose,moderate
+food,e461,moderate
+food,ins 461,moderate
+food,glycerol,moderate
+food,glycerin food grade,moderate
+food,e422,moderate
+food,ins 422,moderate
+food,propylene glycol food,moderate
+food,e1520,moderate
+food,ins 1520,moderate
+food,xanthan gum,moderate
+food,e415,moderate
+food,ins 415,moderate
+food,guar gum,moderate
+food,e412,moderate
+food,ins 412,moderate
+food,locust bean gum,moderate
+food,carob bean gum,moderate
+food,e410,moderate
+food,ins 410,moderate
+food,gum arabic,moderate
+food,acacia gum,moderate
+food,e414,moderate
+food,ins 414,moderate
+food,gellan gum,moderate
+food,e418,moderate
+food,ins 418,moderate
+food,tara gum,moderate
+food,e417,moderate
+food,ins 417,moderate
+food,karaya gum,moderate
+food,e416,moderate
+food,ins 416,moderate
+food,tragacanth gum,moderate
+food,e413,moderate
+food,ins 413,moderate
+food,sodium alginate,moderate
+food,e401,moderate
+food,ins 401,moderate
+food,calcium alginate,moderate
+food,e404,moderate
+food,ins 404,moderate
+food,agar agar,moderate
+food,e406,moderate
+food,ins 406,moderate
+food,gelatin,moderate
+food,bovine gelatin,moderate
+food,fish gelatin,moderate
+food,potassium sorbate,moderate
+food,e202,moderate
+food,ins 202,moderate
+food,sorbic acid,moderate
+food,e200,moderate
+food,ins 200,moderate
+food,calcium sorbate,moderate
+food,e203,moderate
+food,ins 203,moderate
+food,calcium propionate,moderate
+food,e282,moderate
+food,ins 282,moderate
+food,sodium propionate,moderate
+food,e281,moderate
+food,ins 281,moderate
+food,propionic acid,moderate
+food,e280,moderate
+food,ins 280,moderate
+food,nisin,moderate
+food,e234,moderate
+food,ins 234,moderate
+food,natamycin,moderate
+food,e235,moderate
+food,ins 235,moderate
+food,sodium erythorbate,moderate
+food,e316,moderate
+food,ins 316,moderate
+food,ascorbyl palmitate,moderate
+food,e304,moderate
+food,ins 304,moderate
+food,sunflower oil,moderate
+food,refined sunflower oil,moderate
+food,high oleic sunflower oil,moderate
+food,soybean oil,moderate
+food,refined soybean oil,moderate
+food,canola oil,moderate
+food,rapeseed oil,moderate
+food,corn oil,moderate
+food,refined corn oil,moderate
+food,rice bran oil,moderate
+food,cottonseed oil,moderate
+food,safflower oil,moderate
+food,peanut oil refined,moderate
+food,refined coconut oil,moderate
+food,fractionated coconut oil,moderate
+food,cocoa butter substitute,moderate
+food,cocoa butter equivalent,moderate
+food,butterfat,moderate
+food,milk fat,moderate
+food,anhydrous milk fat,moderate
+food,skimmed milk powder,moderate
+food,nonfat dry milk,moderate
+food,whole milk powder,moderate
+food,whey powder,moderate
+food,whey permeate,moderate
+food,demineralized whey,moderate
+food,milk solids,moderate
+food,caseinate,moderate
+food,sodium caseinate,moderate
+food,calcium caseinate,moderate
+food,soy protein isolate,moderate
+food,soy protein concentrate,moderate
+food,texturized vegetable protein,moderate
+food,tvp,moderate
+food,hydrolyzed soy protein,moderate
+food,vital wheat gluten,moderate
+food,yeast extract,moderate
+food,autolyzed yeast extract,moderate
+food,inactive yeast,moderate
+food,nutritional yeast,moderate
+food,natural flavors,moderate
+food,natural flavoring,moderate
+food,natural flavour,moderate
+food,natural vanilla flavor,moderate
+food,natural smoke flavor,moderate
+food,spice extractives,moderate
+food,natural identical flavor,moderate
+food,annatto extract,moderate
+food,e160b,moderate
+food,ins 160b,moderate
+food,paprika oleoresin,moderate
+food,e160c,moderate
+food,ins 160c,moderate
+food,caramel color,moderate
+food,caramel colour,moderate
+food,e150a,moderate
+food,ins 150a,moderate
+food,e150c,moderate
+food,ins 150c,moderate
+food,e150d,moderate
+food,ins 150d,moderate
+food,cochineal carmine,moderate
+food,e120,moderate
+food,ins 120,moderate
+food,caffeine anhydrous,moderate
+food,guarana extract,moderate
+food,taurine energy,moderate
+food,glazing agent beeswax,moderate
+food,e901,moderate
+food,ins 901,moderate
+food,carnauba wax,moderate
+food,e903,moderate
+food,ins 903,moderate
+food,shellac glazing,moderate
+food,e904,moderate
+food,ins 904,moderate
+food,palm oil,bad
+food,refined palm oil,bad
+food,palmolein,bad
+food,palmolein oil,bad
+food,refined palmolein,bad
+food,palm kernel oil,bad
+food,fractionated palm oil,bad
+food,palm stearin,bad
+food,palm olein fraction,bad
+food,edible vegetable oil palm,bad
+food,vegetable oil palm,bad
+food,interesterified palm oil,bad
+food,partially hydrogenated oil,bad
+food,partially hydrogenated soybean oil,bad
+food,partially hydrogenated palm oil,bad
+food,partially hydrogenated vegetable oil,bad
+food,partially hydrogenated cottonseed oil,bad
+food,hydrogenated vegetable oil,bad
+food,hydrogenated palm oil,bad
+food,hydrogenated palm kernel oil,bad
+food,hydrogenated fat,bad
+food,fully hydrogenated shortening,bad
+food,vanaspati,bad
+food,vanaspati ghee,bad
+food,bakery shortening,bad
+food,industrial shortening,bad
+food,margarine hydrogenated,bad
+food,artificial trans fat,bad
+food,trans fatty acids,bad
+food,brominated vegetable oil,bad
+food,bvo,bad
+food,e443,bad
+food,ins 443,bad
+food,high fructose corn syrup,bad
+food,hfcs,bad
+food,hfcs 42,bad
+food,hfcs 55,bad
+food,glucose fructose syrup,bad
+food,fructose glucose syrup,bad
+food,high fructose syrup,bad
+food,isoglucose,bad
+food,liquid fructose syrup,bad
+food,sodium benzoate,bad
+food,e211,bad
+food,ins 211,bad
+food,benzoate of soda,bad
+food,potassium benzoate,bad
+food,e212,bad
+food,ins 212,bad
+food,calcium benzoate,bad
+food,e213,bad
+food,ins 213,bad
+food,benzoic acid,bad
+food,e210,bad
+food,ins 210,bad
+food,ethyl paraben food,bad
+food,e214,bad
+food,ins 214,bad
+food,propyl paraben food,bad
+food,e216,bad
+food,ins 216,bad
+food,methyl paraben food,bad
+food,e218,bad
+food,ins 218,bad
+food,sodium nitrite,bad
+food,e250,bad
+food,ins 250,bad
+food,sodium nitrate,bad
+food,e251,bad
+food,ins 251,bad
+food,potassium nitrate,bad
+food,e252,bad
+food,ins 252,bad
+food,potassium nitrite,bad
+food,e249,bad
+food,ins 249,bad
+food,sodium metabisulfite,bad
+food,e223,bad
+food,ins 223,bad
+food,potassium metabisulfite,bad
+food,e224,bad
+food,ins 224,bad
+food,sodium sulfite,bad
+food,e221,bad
+food,ins 221,bad
+food,sodium bisulfite,bad
+food,e222,bad
+food,ins 222,bad
+food,sulfur dioxide,bad
+food,sulphur dioxide,bad
+food,e220,bad
+food,ins 220,bad
+food,calcium sulfite,bad
+food,e226,bad
+food,ins 226,bad
+food,calcium bisulfite,bad
+food,e227,bad
+food,ins 227,bad
+food,potassium bisulfite,bad
+food,e228,bad
+food,ins 228,bad
+food,hexamine,bad
+food,e239,bad
+food,ins 239,bad
+food,boric acid food,bad
+food,e284,bad
+food,ins 284,bad
+food,sodium tetraborate,bad
+food,e285,bad
+food,ins 285,bad
+food,biphenyl,bad
+food,e230,bad
+food,ins 230,bad
+food,orthophenyl phenol,bad
+food,e231,bad
+food,ins 231,bad
+food,tbhq,bad
+food,tertiary butylhydroquinone,bad
+food,e319,bad
+food,ins 319,bad
+food,bha,bad
+food,butylated hydroxyanisole,bad
+food,e320,bad
+food,ins 320,bad
+food,bht,bad
+food,butylated hydroxytoluene,bad
+food,e321,bad
+food,ins 321,bad
+food,propyl gallate,bad
+food,e310,bad
+food,ins 310,bad
+food,octyl gallate,bad
+food,e311,bad
+food,ins 311,bad
+food,dodecyl gallate,bad
+food,e312,bad
+food,ins 312,bad
+food,ethoxyquin,bad
+food,tartrazine,bad
+food,yellow 5,bad
+food,fd&c yellow 5,bad
+food,e102,bad
+food,ins 102,bad
+food,yellow 5 lake,bad
+food,quinoline yellow,bad
+food,e104,bad
+food,ins 104,bad
+food,sunset yellow,bad
+food,sunset yellow fcf,bad
+food,yellow 6,bad
+food,fd&c yellow 6,bad
+food,e110,bad
+food,ins 110,bad
+food,yellow 6 lake,bad
+food,azocarmoisine,bad
+food,carmoisine,bad
+food,azorubine,bad
+food,e122,bad
+food,ins 122,bad
+food,amaranth dye,bad
+food,e123,bad
+food,ins 123,bad
+food,ponceau 4r,bad
+food,cochineal red a,bad
+food,e124,bad
+food,ins 124,bad
+food,erythrosine,bad
+food,red 3,bad
+food,fd&c red 3,bad
+food,e127,bad
+food,ins 127,bad
+food,red 2g,bad
+food,e128,bad
+food,ins 128,bad
+food,allura red,bad
+food,allura red ac,bad
+food,red 40,bad
+food,fd&c red 40,bad
+food,e129,bad
+food,ins 129,bad
+food,red 40 lake,bad
+food,patent blue v,bad
+food,e131,bad
+food,ins 131,bad
+food,indigo carmine,bad
+food,indigotine,bad
+food,blue 2,bad
+food,fd&c blue 2,bad
+food,e132,bad
+food,ins 132,bad
+food,brilliant blue,bad
+food,brilliant blue fcf,bad
+food,blue 1,bad
+food,fd&c blue 1,bad
+food,e133,bad
+food,ins 133,bad
+food,blue 1 lake,bad
+food,green s,bad
+food,e142,bad
+food,ins 142,bad
+food,fast green fcf,bad
+food,green 3,bad
+food,e143,bad
+food,ins 143,bad
+food,brilliant black bn,bad
+food,e151,bad
+food,ins 151,bad
+food,brown ht,bad
+food,e155,bad
+food,ins 155,bad
+food,lithol rubine bk,bad
+food,e180,bad
+food,ins 180,bad
+food,artificial food color,bad
+food,synthetic dye,bad
+food,artificial color yellow,bad
+food,artificial color red,bad
+food,artificial color blue,bad
+food,titanium dioxide food grade,bad
+food,e171,bad
+food,ins 171,bad
+food,aluminum lake pigment,bad
+food,monosodium glutamate,bad
+food,msg,bad
+food,e621,bad
+food,ins 621,bad
+food,flavour enhancer 621,bad
+food,flavor enhancer 621,bad
+food,monopotassium glutamate,bad
+food,e622,bad
+food,ins 622,bad
+food,calcium diglutamate,bad
+food,e623,bad
+food,ins 623,bad
+food,monoammonium glutamate,bad
+food,e624,bad
+food,ins 624,bad
+food,disodium guanylate,bad
+food,e627,bad
+food,ins 627,bad
+food,flavor enhancer 627,bad
+food,disodium inosinate,bad
+food,e631,bad
+food,ins 631,bad
+food,flavor enhancer 631,bad
+food,disodium ribonucleotides,bad
+food,e635,bad
+food,ins 635,bad
+food,flavor enhancer 635,bad
+food,artificial flavors,bad
+food,artificial flavour,bad
+food,artificial flavoring,bad
+food,synthetic flavoring,bad
+food,artificial butter flavor,bad
+food,diacetyl,bad
+food,nature identical flavouring,bad
+food,ethyl vanillin synthetic,bad
+food,artificial smoke flavoring,bad
+food,aspartame,bad
+food,e951,bad
+food,ins 951,bad
+food,neotame,bad
+food,e961,bad
+food,ins 961,bad
+food,advantame,bad
+food,e969,bad
+food,ins 969,bad
+food,saccharin,bad
+food,sodium saccharin,bad
+food,e954,bad
+food,ins 954,bad
+food,cyclamate,bad
+food,sodium cyclamate,bad
+food,calcium cyclamate,bad
+food,e952,bad
+food,ins 952,bad
+food,salt of aspartame acesulfame,bad
+food,e962,bad
+food,ins 962,bad
+food,potassium bromate,bad
+food,e924,bad
+food,ins 924,bad
+food,bromated flour,bad
+food,calcium bromate,bad
+food,azodicarbonamide,bad
+food,ada,bad
+food,e927a,bad
+food,ins 927a,bad
+food,chlorine dioxide flour,bad
+food,benzoyl peroxide flour,bad
+food,calcium peroxide,bad
+food,e930,bad
+food,ins 930,bad
+food,carrageenan,bad
+food,e407,bad
+food,ins 407,bad
+food,processed eucheuma seaweed,bad
+food,e407a,bad
+food,ins 407a,bad
+food,polysorbate 80,bad
+food,tween 80,bad
+food,e433,bad
+food,ins 433,bad
+food,polysorbate 20 food,bad
+food,e432,bad
+food,ins 432,bad
+food,carboxymethyl cellulose,bad
+food,sodium carboxymethylcellulose,bad
+food,cmc,bad
+food,e466,bad
+food,ins 466,bad
+food,sodium aluminum phosphate,bad
+food,e541,bad
+food,ins 541,bad
+food,sodium aluminum sulfate,bad
+food,e521,bad
+food,ins 521,bad
+food,aluminum sulfate,bad
+food,e520,bad
+food,ins 520,bad
+food,potassium aluminum silicate,bad
+food,e555,bad
+food,ins 555,bad
+food,sodium ferrocyanide,bad
+food,e535,bad
+food,ins 535,bad
+food,potassium ferrocyanide,bad
+food,e536,bad
+food,ins 536,bad
+food,ammonium caramel,bad
+food,sulfite ammonia caramel,bad
+food,olestra,bad
+food,propylene oxide residue,bad
+food,methylene chloride trace,bad
+food,artificial clouding agent,bad
+food,mineral oil food grade,bad
+food,e905a,bad
+food,ins 905a,bad
+food,castor oil refined additive,bad
+food,stearyl tartrate,bad
+food,e483,bad
+food,polyoxyethylene stearate,bad
+food,e431,bad
+food,ins 431,bad
+food,sucroglycerides,bad
+food,e474,bad
+food,ammonium phosphatides,bad
+food,e442,bad
+food,sodium stearoyl,bad
+food,synthetic sweetener blend,bad
+food,deep fried palm oil,bad
+food,reheated vegetable oil,bad
+food,refined bleached deodorized palm,bad
+food,hydrogenated coconut shortening,bad
+food,partially hydrogenated canola oil,bad
+food,partially hydrogenated peanut oil,bad
+food,refined cottonseed shortening,bad
+food,artificial creamer solids,bad
+food,non dairy creamer hydrogenated,bad
+cosmetic,niacinamide,good
+cosmetic,nicotinamide,good
+cosmetic,vitamin b3,good
+cosmetic,hyaluronic acid,good
+cosmetic,sodium hyaluronate,good
+cosmetic,hydrolyzed hyaluronic acid,good
+cosmetic,sodium acetylated hyaluronate,good
+cosmetic,hyaluronic acid crosspolymer,good
+cosmetic,polyglutamic acid,good
+cosmetic,glycerin,good
+cosmetic,vegetable glycerin,good
+cosmetic,glycerol,good
+cosmetic,panthenol,good
+cosmetic,d panthenol,good
+cosmetic,dexpanthenol,good
+cosmetic,pro vitamin b5,good
+cosmetic,pantothenic acid,good
+cosmetic,ceramide np,good
+cosmetic,ceramide ap,good
+cosmetic,ceramide eop,good
+cosmetic,ceramide ng,good
+cosmetic,ceramide ns,good
+cosmetic,ceramide eos,good
+cosmetic,ceramides complex,good
+cosmetic,phytosphingosine,good
+cosmetic,sphingolipids,good
+cosmetic,cholesterol,good
+cosmetic,skin lipids,good
+cosmetic,squalane,good
+cosmetic,plant squalane,good
+cosmetic,olive squalane,good
+cosmetic,sugarcane squalane,good
+cosmetic,hemisqualane,good
+cosmetic,sodium pca,good
+cosmetic,pca,good
+cosmetic,betaine,good
+cosmetic,trehalose,good
+cosmetic,ectoin,good
+cosmetic,saccharide isomerate,good
+cosmetic,beta glucan,good
+cosmetic,oat beta glucan,good
+cosmetic,mushroom beta glucan,good
+cosmetic,tremella fuciformis extract,good
+cosmetic,snow mushroom extract,good
+cosmetic,pullulan,good
+cosmetic,xylitylglucoside,good
+cosmetic,anhydroxylitol,good
+cosmetic,mannose,good
+cosmetic,fructose humectant,good
+cosmetic,honey extract,good
+cosmetic,propolis extract,good
+cosmetic,royal jelly extract,good
+cosmetic,snail secretion filtrate,good
+cosmetic,urea gentle,good
+cosmetic,allantoin,good
+cosmetic,glyoxyldiureide,good
+cosmetic,centella asiatica,good
+cosmetic,centella asiatica extract,good
+cosmetic,cica extract,good
+cosmetic,madecassoside,good
+cosmetic,asiaticoside,good
+cosmetic,madecassic acid,good
+cosmetic,asiatic acid,good
+cosmetic,colloidal oatmeal,good
+cosmetic,avena sativa kernel flour,good
+cosmetic,avena sativa kernel extract,good
+cosmetic,oat kernel oil,good
+cosmetic,aloe barbadensis leaf juice,good
+cosmetic,aloe vera extract,good
+cosmetic,chamomilla recutita extract,good
+cosmetic,chamomile flower extract,good
+cosmetic,bisabolol,good
+cosmetic,alpha bisabolol,good
+cosmetic,calendula officinalis extract,good
+cosmetic,calendula flower extract,good
+cosmetic,green tea leaf extract,good
+cosmetic,camellia sinensis leaf extract,good
+cosmetic,white tea extract,good
+cosmetic,matcha extract,good
+cosmetic,licorice root extract,good
+cosmetic,glycyrrhiza glabra root extract,good
+cosmetic,dipotassium glycyrrhizate,good
+cosmetic,glabridin,good
+cosmetic,mugwort extract,good
+cosmetic,artemisia princeps extract,good
+cosmetic,heartleaf extract,good
+cosmetic,houttuynia cordata extract,good
+cosmetic,cucumber fruit extract,good
+cosmetic,cucumis sativus extract,good
+cosmetic,oat amino acids,good
+cosmetic,rose water,good
+cosmetic,rosa damascena flower water,good
+cosmetic,thermal spring water,good
+cosmetic,rice ferment filtrate,good
+cosmetic,sake filtrate,good
+cosmetic,galactomyces ferment filtrate,good
+cosmetic,bifida ferment lysate,good
+cosmetic,lactobacillus ferment,good
+cosmetic,saccharomyces ferment,good
+cosmetic,panax ginseng root extract,good
+cosmetic,ginsenoside,good
+cosmetic,willow bark extract,good
+cosmetic,arnica montana extract,good
+cosmetic,comfrey root extract,good
+cosmetic,symphytum officinale,good
+cosmetic,blue tansy extract,good
+cosmetic,sea buckthorn extract,good
+cosmetic,hippophae rhamnoides oil,good
+cosmetic,pomegranate sterols,good
+cosmetic,cranberry seed oil,good
+cosmetic,blueberry seed oil,good
+cosmetic,raspberry seed oil,good
+cosmetic,tocopherol,good
+cosmetic,alpha tocopherol,good
+cosmetic,tocopheryl acetate,good
+cosmetic,vitamin e,good
+cosmetic,sodium ascorbyl phosphate,good
+cosmetic,magnesium ascorbyl phosphate,good
+cosmetic,ethyl ascorbic acid,good
+cosmetic,3 o ethyl ascorbic acid,good
+cosmetic,ascorbyl glucoside,good
+cosmetic,ascorbyl tetraisopalmitate,good
+cosmetic,tetrahexyldecyl ascorbate,good
+cosmetic,l ascorbic acid stabilized,good
+cosmetic,ferulic acid,good
+cosmetic,resveratrol,good
+cosmetic,coenzyme q10,good
+cosmetic,ubiquinone,good
+cosmetic,astaxanthin,good
+cosmetic,lycopene,good
+cosmetic,glutathione,good
+cosmetic,alpha arbutin,good
+cosmetic,arbutin,good
+cosmetic,kojic acid dipalmitate,good
+cosmetic,tranexamic acid,good
+cosmetic,azelaic acid,good
+cosmetic,potassium azeloyl diglycinate,good
+cosmetic,carnosine,good
+cosmetic,ergothioneine,good
+cosmetic,superoxide dismutase,good
+cosmetic,pycnogenol,good
+cosmetic,caffeine topical,good
+cosmetic,adenosine,good
+cosmetic,turmeric extract topical,good
+cosmetic,curcuminoids,good
+cosmetic,salicylic acid,good
+cosmetic,beta hydroxy acid,good
+cosmetic,betaine salicylate,good
+cosmetic,capryloyl salicylic acid,good
+cosmetic,mandelic acid,good
+cosmetic,lactobionic acid,good
+cosmetic,gluconolactone,good
+cosmetic,polyhydroxy acid,good
+cosmetic,lactic acid gentle,good
+cosmetic,papain enzyme,good
+cosmetic,bromelain enzyme,good
+cosmetic,rice bran enzyme,good
+cosmetic,retinol,good
+cosmetic,encapsulated retinol,good
+cosmetic,retinaldehyde,good
+cosmetic,retinal,good
+cosmetic,hydroxypinacolone retinoate,good
+cosmetic,granactive retinoid,good
+cosmetic,bakuchiol,good
+cosmetic,copper tripeptide 1,good
+cosmetic,ghk cu,good
+cosmetic,palmitoyl pentapeptide 4,good
+cosmetic,matrixyl,good
+cosmetic,palmitoyl tripeptide 1,good
+cosmetic,palmitoyl tetrapeptide 7,good
+cosmetic,palmitoyl tripeptide 38,good
+cosmetic,acetyl hexapeptide 8,good
+cosmetic,argireline,good
+cosmetic,acetyl octapeptide 3,good
+cosmetic,nonapeptide 1,good
+cosmetic,sh oligopeptide 1,good
+cosmetic,hexapeptide 2,good
+cosmetic,tripeptide 29,good
+cosmetic,carnosine peptide,good
+cosmetic,arginine,good
+cosmetic,serine,good
+cosmetic,glycine,good
+cosmetic,alanine,good
+cosmetic,proline,good
+cosmetic,valine,good
+cosmetic,threonine,good
+cosmetic,histidine,good
+cosmetic,phenylalanine,good
+cosmetic,aspartic acid,good
+cosmetic,glutamic acid,good
+cosmetic,lysine,good
+cosmetic,hydrolyzed silk protein,good
+cosmetic,hydrolyzed rice protein,good
+cosmetic,hydrolyzed quinoa protein,good
+cosmetic,hydrolyzed oat protein,good
+cosmetic,hydrolyzed keratin,good
+cosmetic,hydrolyzed collagen,good
+cosmetic,shea butter,good
+cosmetic,butyrospermum parkii butter,good
+cosmetic,cocoa seed butter,good
+cosmetic,theobroma cacao seed butter,good
+cosmetic,mango seed butter,good
+cosmetic,mangifera indica seed butter,good
+cosmetic,murumuru butter,good
+cosmetic,cupuacu butter,good
+cosmetic,kokum butter,good
+cosmetic,jojoba seed oil,good
+cosmetic,simmondsia chinensis seed oil,good
+cosmetic,rosehip seed oil,good
+cosmetic,rosa canina fruit oil,good
+cosmetic,argan oil,good
+cosmetic,argania spinosa kernel oil,good
+cosmetic,marula oil,good
+cosmetic,sclerocarya birrea seed oil,good
+cosmetic,sweet almond oil,good
+cosmetic,prunus amygdalus dulcis oil,good
+cosmetic,avocado oil cosmetic,good
+cosmetic,meadowfoam seed oil,good
+cosmetic,limnanthes alba seed oil,good
+cosmetic,camellia japonica seed oil,good
+cosmetic,tsubaki oil,good
+cosmetic,evening primrose oil,good
+cosmetic,borage seed oil,good
+cosmetic,hemp seed oil cosmetic,good
+cosmetic,flaxseed oil cosmetic,good
+cosmetic,grapeseed oil,good
+cosmetic,sunflower seed oil cosmetic,good
+cosmetic,olive fruit oil,good
+cosmetic,sesame seed oil cosmetic,good
+cosmetic,macadamia integrifolia seed oil,good
+cosmetic,baobab seed oil,good
+cosmetic,tamanu oil,good
+cosmetic,moringa seed oil,good
+cosmetic,prickly pear seed oil,good
+cosmetic,safflower seed oil,good
+cosmetic,rice bran oil cosmetic,good
+cosmetic,castor seed oil,good
+cosmetic,abyssinian seed oil,good
+cosmetic,kukui nut oil,good
+cosmetic,passionfruit seed oil,good
+cosmetic,zinc oxide,good
+cosmetic,non nano zinc oxide,good
+cosmetic,ci 77947,good
+cosmetic,titanium dioxide mineral,good
+cosmetic,ci 77891,good
+cosmetic,iron oxides,good
+cosmetic,ci 77491,good
+cosmetic,ci 77492,good
+cosmetic,ci 77499,good
+cosmetic,calamine,good
+cosmetic,kaolin clay,good
+cosmetic,bentonite clay,good
+cosmetic,french green clay,good
+cosmetic,rhassoul clay,good
+cosmetic,illite clay,good
+cosmetic,montmorillonite,good
+cosmetic,colloidal silica,good
+cosmetic,tapioca starch cosmetic,good
+cosmetic,rice starch,good
+cosmetic,oat starch,good
+cosmetic,aqua,good
+cosmetic,water,good
+cosmetic,eau,good
+cosmetic,purified water,good
+cosmetic,distilled water,good
+cosmetic,deionized water,good
+cosmetic,camellia sinensis water,good
+cosmetic,rice water,good
+cosmetic,oat milk extract,good
+cosmetic,zinc pca,good
+cosmetic,niacinamide zinc complex,good
+cosmetic,sulfur colloidal,good
+cosmetic,biotin topical,good
+cosmetic,inulin topical,good
+cosmetic,alpha glucan oligosaccharide,good
+cosmetic,prebiotic cosmetic complex,good
+cosmetic,phenoxyethanol,moderate
+cosmetic,2 phenoxyethanol,moderate
+cosmetic,ethylhexylglycerin,moderate
+cosmetic,caprylyl glycol,moderate
+cosmetic,1 2 hexanediol,moderate
+cosmetic,pentylene glycol,moderate
+cosmetic,benzyl alcohol,moderate
+cosmetic,dehydroacetic acid,moderate
+cosmetic,sodium benzoate cosmetic,moderate
+cosmetic,potassium sorbate cosmetic,moderate
+cosmetic,sorbic acid cosmetic,moderate
+cosmetic,chlorphenesin,moderate
+cosmetic,piroctone olamine,moderate
+cosmetic,caprylhydroxamic acid,moderate
+cosmetic,levulinic acid,moderate
+cosmetic,sodium levulinate,moderate
+cosmetic,anisic acid,moderate
+cosmetic,sodium anisate,moderate
+cosmetic,glyceryl caprylate,moderate
+cosmetic,salicylic preservative,moderate
+cosmetic,zinc pyrithione,moderate
+cosmetic,climbazole,moderate
+cosmetic,ketoconazole gentle,moderate
+cosmetic,butylene glycol,moderate
+cosmetic,propylene glycol,moderate
+cosmetic,1 2 propanediol,moderate
+cosmetic,propanediol,moderate
+cosmetic,dipropylene glycol,moderate
+cosmetic,hexylene glycol,moderate
+cosmetic,ethoxydiglycol,moderate
+cosmetic,dimethyl isosorbide,moderate
+cosmetic,methylpropanediol,moderate
+cosmetic,isopentyldiol,moderate
+cosmetic,glycereth 26,moderate
+cosmetic,peg 8,moderate
+cosmetic,peg 6,moderate
+cosmetic,peg 12,moderate
+cosmetic,peg 32,moderate
+cosmetic,peg 75,moderate
+cosmetic,peg 4,moderate
+cosmetic,ppg 14 butyl ether,moderate
+cosmetic,dimethicone,moderate
+cosmetic,polydimethylsiloxane,moderate
+cosmetic,amodimethicone,moderate
+cosmetic,cyclopentasiloxane,moderate
+cosmetic,cyclomethicone,moderate
+cosmetic,cyclohexasiloxane,moderate
+cosmetic,phenyl trimethicone,moderate
+cosmetic,dimethiconol,moderate
+cosmetic,caprylyl methicone,moderate
+cosmetic,trimethylsiloxysilicate,moderate
+cosmetic,cetyl dimethicone,moderate
+cosmetic,peg 10 dimethicone,moderate
+cosmetic,peg 12 dimethicone,moderate
+cosmetic,vinyl dimethicone crosspolymer,moderate
+cosmetic,cetearyl methicone,moderate
+cosmetic,stearyl dimethicone,moderate
+cosmetic,polysilicone 11,moderate
+cosmetic,polysilicone 15,moderate
+cosmetic,trisiloxane,moderate
+cosmetic,bis peg 18 methyl ether,moderate
+cosmetic,sodium laureth sulfate,moderate
+cosmetic,sles,moderate
+cosmetic,ammonium laureth sulfate,moderate
+cosmetic,sodium coco sulfate,moderate
+cosmetic,sodium myreth sulfate,moderate
+cosmetic,magnesium laureth sulfate,moderate
+cosmetic,tea laureth sulfate,moderate
+cosmetic,cocamidopropyl betaine,moderate
+cosmetic,coco betaine,moderate
+cosmetic,lauramidopropyl betaine,moderate
+cosmetic,coco glucoside,moderate
+cosmetic,decyl glucoside,moderate
+cosmetic,lauryl glucoside,moderate
+cosmetic,caprylyl capryl glucoside,moderate
+cosmetic,sodium cocoyl isethionate,moderate
+cosmetic,sodium lauroyl sarcosinate,moderate
+cosmetic,sodium cocoyl glutamate,moderate
+cosmetic,disodium laureth sulfosuccinate,moderate
+cosmetic,sodium methyl cocoyl taurate,moderate
+cosmetic,sodium lauroyl methyl isethionate,moderate
+cosmetic,sodium cocoamphoacetate,moderate
+cosmetic,lauramine oxide,moderate
+cosmetic,cocamide mea,moderate
+cosmetic,cocamide mipa,moderate
+cosmetic,peg 7 glyceryl cocoate,moderate
+cosmetic,sodium lauroyl lactylate,moderate
+cosmetic,cetearyl alcohol,moderate
+cosmetic,cetyl alcohol,moderate
+cosmetic,stearyl alcohol,moderate
+cosmetic,behenyl alcohol,moderate
+cosmetic,arachidyl alcohol,moderate
+cosmetic,myristyl alcohol,moderate
+cosmetic,glyceryl stearate,moderate
+cosmetic,glyceryl stearate se,moderate
+cosmetic,glyceryl oleate,moderate
+cosmetic,glyceryl laurate,moderate
+cosmetic,polyglyceryl 3 diisostearate,moderate
+cosmetic,polyglyceryl 4 laurate,moderate
+cosmetic,polyglyceryl 6 distearate,moderate
+cosmetic,ceteareth 20,moderate
+cosmetic,ceteareth 12,moderate
+cosmetic,ceteareth 25,moderate
+cosmetic,steareth 2,moderate
+cosmetic,steareth 20,moderate
+cosmetic,steareth 21,moderate
+cosmetic,oleth 20,moderate
+cosmetic,laureth 4,moderate
+cosmetic,laureth 7,moderate
+cosmetic,laureth 9,moderate
+cosmetic,laureth 23,moderate
+cosmetic,polysorbate 20,moderate
+cosmetic,polysorbate 60,moderate
+cosmetic,polysorbate 80 cosmetic,moderate
+cosmetic,peg 40 hydrogenated castor oil,moderate
+cosmetic,peg 60 hydrogenated castor oil,moderate
+cosmetic,peg 100 stearate,moderate
+cosmetic,peg 120 methyl glucose dioleate,moderate
+cosmetic,peg 150 distearate,moderate
+cosmetic,peg 150 pentaerythrityl tetrastearate,moderate
+cosmetic,sorbitan oleate,moderate
+cosmetic,sorbitan stearate,moderate
+cosmetic,sorbitan isostearate,moderate
+cosmetic,carbomer,moderate
+cosmetic,acrylates copolymer,moderate
+cosmetic,acrylates c10 30 alkyl acrylate crosspolymer,moderate
+cosmetic,sodium polyacrylate,moderate
+cosmetic,ammonium acryloyldimethyltaurate,moderate
+cosmetic,xanthan gum cosmetic,moderate
+cosmetic,hydroxyethylcellulose,moderate
+cosmetic,hydroxypropylcellulose,moderate
+cosmetic,carrageenan cosmetic,moderate
+cosmetic,pvp,moderate
+cosmetic,vp va copolymer,moderate
+cosmetic,polyimide 1,moderate
+cosmetic,polyquaternium 7,moderate
+cosmetic,polyquaternium 10,moderate
+cosmetic,polyquaternium 11,moderate
+cosmetic,polyquaternium 37,moderate
+cosmetic,polyquaternium 44,moderate
+cosmetic,guar hydroxypropyltrimonium chloride,moderate
+cosmetic,behentrimonium chloride,moderate
+cosmetic,behentrimonium methosulfate,moderate
+cosmetic,cetrimonium chloride,moderate
+cosmetic,stearalkonium chloride,moderate
+cosmetic,quaternium 80,moderate
+cosmetic,quaternium 87,moderate
+cosmetic,palmitamidopropyltrimonium chloride,moderate
+cosmetic,disodium edta,moderate
+cosmetic,tetrasodium edta,moderate
+cosmetic,trisodium edta,moderate
+cosmetic,edta,moderate
+cosmetic,sodium phytate,moderate
+cosmetic,phytic acid,moderate
+cosmetic,sodium gluconate,moderate
+cosmetic,triethanolamine,moderate
+cosmetic,aminomethyl propanol,moderate
+cosmetic,tromethamine,moderate
+cosmetic,sodium hydroxide,moderate
+cosmetic,potassium hydroxide,moderate
+cosmetic,citric acid buffer,moderate
+cosmetic,sodium citrate buffer,moderate
+cosmetic,mineral oil,moderate
+cosmetic,paraffinum liquidum,moderate
+cosmetic,petrolatum,moderate
+cosmetic,white petrolatum,moderate
+cosmetic,microcrystalline wax,moderate
+cosmetic,ozokerite,moderate
+cosmetic,ceresin,moderate
+cosmetic,paraffin wax,moderate
+cosmetic,beeswax,moderate
+cosmetic,cera alba,moderate
+cosmetic,lanolin,moderate
+cosmetic,lanolin alcohol,moderate
+cosmetic,isopropyl myristate,moderate
+cosmetic,isopropyl palmitate,moderate
+cosmetic,ethylhexyl palmitate,moderate
+cosmetic,caprylic capric triglyceride,moderate
+cosmetic,c12 15 alkyl benzoate,moderate
+cosmetic,dicaprylyl carbonate,moderate
+cosmetic,coco caprylate,moderate
+cosmetic,coconut alkanes,moderate
+cosmetic,isohexadecane,moderate
+cosmetic,isododecane,moderate
+cosmetic,synthetic fluorphlogopite,moderate
+cosmetic,silica,moderate
+cosmetic,hydrated silica,moderate
+cosmetic,mica,moderate
+cosmetic,talc,moderate
+cosmetic,talc powder,moderate
+cosmetic,boron nitride,moderate
+cosmetic,nylon 12,moderate
+cosmetic,polymethyl methacrylate,moderate
+cosmetic,bismuth oxychloride,moderate
+cosmetic,magnesium stearate,moderate
+cosmetic,zinc stearate,moderate
+cosmetic,aluminum starch octenylsuccinate,moderate
+cosmetic,octocrylene,moderate
+cosmetic,homosalate,moderate
+cosmetic,avobenzone,moderate
+cosmetic,butyl methoxydibenzoylmethane,moderate
+cosmetic,octisalate,moderate
+cosmetic,ethylhexyl salicylate,moderate
+cosmetic,bemotrizinol,moderate
+cosmetic,tinosorb s,moderate
+cosmetic,tinosorb m,moderate
+cosmetic,bis ethylhexyloxyphenol methoxyphenyl triazine,moderate
+cosmetic,ensulizole,moderate
+cosmetic,uvinul a plus,moderate
+cosmetic,diethylamino hydroxybenzoyl hexyl benzoate,moderate
+cosmetic,uvinul t 150,moderate
+cosmetic,ethylhexyl triazone,moderate
+cosmetic,mexoryl sx,moderate
+cosmetic,drometrizole trisiloxane,moderate
+cosmetic,iscotrizinol,moderate
+cosmetic,glycolic acid,moderate
+cosmetic,trichloroacetic acid mild,moderate
+cosmetic,benzoyl peroxide,moderate
+cosmetic,adapalene low,moderate
+cosmetic,witch hazel extract,moderate
+cosmetic,hamamelis virginiana water,moderate
+cosmetic,niacin flush,moderate
+cosmetic,aluminum chlorohydrate,moderate
+cosmetic,aluminum zirconium tetrachlorohydrex,moderate
+cosmetic,limonene,moderate
+cosmetic,linalool,moderate
+cosmetic,geraniol,moderate
+cosmetic,citronellol,moderate
+cosmetic,citral,moderate
+cosmetic,eugenol,moderate
+cosmetic,isoeugenol,moderate
+cosmetic,coumarin,moderate
+cosmetic,farnesol,moderate
+cosmetic,benzyl benzoate,moderate
+cosmetic,benzyl salicylate,moderate
+cosmetic,benzyl cinnamate,moderate
+cosmetic,cinnamal,moderate
+cosmetic,cinnamyl alcohol,moderate
+cosmetic,hexyl cinnamal,moderate
+cosmetic,alpha isomethyl ionone,moderate
+cosmetic,lavender oil,moderate
+cosmetic,lavender essential oil,moderate
+cosmetic,lavandula angustifolia oil,moderate
+cosmetic,peppermint oil,moderate
+cosmetic,mentha piperita oil,moderate
+cosmetic,spearmint oil,moderate
+cosmetic,menthol,moderate
+cosmetic,camphor,moderate
+cosmetic,tea tree oil,moderate
+cosmetic,tea tree essential oil,moderate
+cosmetic,melaleuca alternifolia oil,moderate
+cosmetic,eucalyptus oil,moderate
+cosmetic,rosemary essential oil,moderate
+cosmetic,citrus peel oil,moderate
+cosmetic,sweet orange oil,moderate
+cosmetic,lemon peel oil,moderate
+cosmetic,bergamot oil,moderate
+cosmetic,grapefruit peel oil,moderate
+cosmetic,lime peel oil,moderate
+cosmetic,ylang ylang oil,moderate
+cosmetic,geranium oil,moderate
+cosmetic,clove leaf oil,moderate
+cosmetic,cinnamon bark oil,moderate
+cosmetic,sandalwood oil,moderate
+cosmetic,cedarwood oil,moderate
+cosmetic,patchouli oil,moderate
+cosmetic,vetiver oil,moderate
+cosmetic,lemongrass oil,moderate
+cosmetic,neroli oil,moderate
+cosmetic,sodium lauryl sulfate,bad
+cosmetic,sls,bad
+cosmetic,sodium dodecyl sulfate,bad
+cosmetic,ammonium lauryl sulfate,bad
+cosmetic,als,bad
+cosmetic,tea lauryl sulfate,bad
+cosmetic,sodium c14 16 olefin sulfonate,bad
+cosmetic,sodium lauryl sulfoacetate harsh,bad
+cosmetic,potassium lauryl sulfate,bad
+cosmetic,magnesium lauryl sulfate,bad
+cosmetic,sodium alkylbenzene sulfonate,bad
+cosmetic,sodium dodecylbenzenesulfonate,bad
+cosmetic,sodium laureth sulfate high,bad
+cosmetic,parabens,bad
+cosmetic,paraben blend,bad
+cosmetic,methylparaben,bad
+cosmetic,ethylparaben,bad
+cosmetic,propylparaben,bad
+cosmetic,butylparaben,bad
+cosmetic,isobutylparaben,bad
+cosmetic,isopropylparaben,bad
+cosmetic,benzylparaben,bad
+cosmetic,heptylparaben,bad
+cosmetic,pentylparaben,bad
+cosmetic,phenylparaben,bad
+cosmetic,sodium methylparaben,bad
+cosmetic,sodium propylparaben,bad
+cosmetic,sodium ethylparaben,bad
+cosmetic,sodium butylparaben,bad
+cosmetic,fragrance,bad
+cosmetic,parfum,bad
+cosmetic,perfume,bad
+cosmetic,synthetic fragrance,bad
+cosmetic,fragrance oil,bad
+cosmetic,aroma blend,bad
+cosmetic,fragrance parfum,bad
+cosmetic,artificial perfume,bad
+cosmetic,parfum fragrance,bad
+cosmetic,synthetic perfume oil,bad
+cosmetic,masking fragrance,bad
+cosmetic,fragrance mix,bad
+cosmetic,butylphenyl methylpropional,bad
+cosmetic,lilial,bad
+cosmetic,lyral,bad
+cosmetic,hydroxyisohexyl 3 cyclohexene carboxaldehyde,bad
+cosmetic,oakmoss extract,bad
+cosmetic,evernia prunastri extract,bad
+cosmetic,treemoss extract,bad
+cosmetic,artificial musk,bad
+cosmetic,musk xylene,bad
+cosmetic,musk ketone,bad
+cosmetic,galaxolide,bad
+cosmetic,tonalide,bad
+cosmetic,alcohol denat,bad
+cosmetic,denatured alcohol,bad
+cosmetic,sd alcohol 40,bad
+cosmetic,sd alcohol 40 b,bad
+cosmetic,sd alcohol 3a,bad
+cosmetic,sd alcohol 39 c,bad
+cosmetic,isopropyl alcohol,bad
+cosmetic,isopropanol,bad
+cosmetic,ethanol drying,bad
+cosmetic,ethyl alcohol drying,bad
+cosmetic,methanol,bad
+cosmetic,propyl alcohol,bad
+cosmetic,alcohol denatured,bad
+cosmetic,grain alcohol drying,bad
+cosmetic,benzyl alcohol high,bad
+cosmetic,phthalates,bad
+cosmetic,diethyl phthalate,bad
+cosmetic,dep,bad
+cosmetic,dibutyl phthalate,bad
+cosmetic,dbp,bad
+cosmetic,dimethyl phthalate,bad
+cosmetic,dmp,bad
+cosmetic,benzyl butyl phthalate,bad
+cosmetic,bbp,bad
+cosmetic,di 2 ethylhexyl phthalate,bad
+cosmetic,dehp,bad
+cosmetic,diisononyl phthalate,bad
+cosmetic,dinp,bad
+cosmetic,triclosan,bad
+cosmetic,triclocarban,bad
+cosmetic,bisphenol a,bad
+cosmetic,bpa,bad
+cosmetic,resorcinol,bad
+cosmetic,nonoxynol 9,bad
+cosmetic,nonylphenol ethoxylate,bad
+cosmetic,octylphenol ethoxylate,bad
+cosmetic,4 nonylphenol,bad
+cosmetic,4 tert octylphenol,bad
+cosmetic,oxybenzone,bad
+cosmetic,benzophenone 3,bad
+cosmetic,benzophenone 4,bad
+cosmetic,benzophenone 2,bad
+cosmetic,benzophenone 1,bad
+cosmetic,benzophenone,bad
+cosmetic,sulisobenzone,bad
+cosmetic,octinoxate,bad
+cosmetic,ethylhexyl methoxycinnamate,bad
+cosmetic,octyl methoxycinnamate,bad
+cosmetic,4 methylbenzylidene camphor,bad
+cosmetic,enzacamene,bad
+cosmetic,padimate o,bad
+cosmetic,paba,bad
+cosmetic,aminobenzoic acid,bad
+cosmetic,cinoxate,bad
+cosmetic,formaldehyde,bad
+cosmetic,formalin,bad
+cosmetic,methylene glycol,bad
+cosmetic,paraformaldehyde,bad
+cosmetic,dmdm hydantoin,bad
+cosmetic,imidazolidinyl urea,bad
+cosmetic,diazolidinyl urea,bad
+cosmetic,quaternium 15,bad
+cosmetic,bronopol,bad
+cosmetic,2 bromo 2 nitropropane 1 3 diol,bad
+cosmetic,sodium hydroxymethylglycinate,bad
+cosmetic,methenamine,bad
+cosmetic,oxymethylene,bad
+cosmetic,glyoxal,bad
+cosmetic,glutaral,bad
+cosmetic,glutaraldehyde,bad
+cosmetic,benzylhemiformal,bad
+cosmetic,5 bromo 5 nitro 1 3 dioxane,bad
+cosmetic,tris hydroxymethyl nitromethane,bad
+cosmetic,methylisothiazolinone,bad
+cosmetic,mit,bad
+cosmetic,methylchloroisothiazolinone,bad
+cosmetic,mcit,bad
+cosmetic,benzisothiazolinone,bad
+cosmetic,octylisothiazolinone,bad
+cosmetic,dichlorooctylisothiazolinone,bad
+cosmetic,iodopropynyl butylcarbamate,bad
+cosmetic,ipbc,bad
+cosmetic,thimerosal,bad
+cosmetic,phenylmercuric acetate,bad
+cosmetic,bha preservative,bad
+cosmetic,butylated hydroxyanisole,bad
+cosmetic,bht,bad
+cosmetic,butylated hydroxytoluene,bad
+cosmetic,tbhq cosmetic,bad
+cosmetic,propyl gallate cosmetic,bad
+cosmetic,hydroquinone,bad
+cosmetic,1 4 benzenediol,bad
+cosmetic,monobenzone,bad
+cosmetic,mercury compounds,bad
+cosmetic,mercuric chloride,bad
+cosmetic,calomel,bad
+cosmetic,lead acetate,bad
+cosmetic,lead oxide,bad
+cosmetic,cadmium pigment,bad
+cosmetic,chromium oxide harsh,bad
+cosmetic,arsenic impurity,bad
+cosmetic,coal tar,bad
+cosmetic,coal tar dye,bad
+cosmetic,p phenylenediamine,bad
+cosmetic,ppd,bad
+cosmetic,toluene 2 5 diamine,bad
+cosmetic,m aminophenol,bad
+cosmetic,p aminophenol,bad
+cosmetic,2 nitro p phenylenediamine,bad
+cosmetic,toluene,bad
+cosmetic,benzene,bad
+cosmetic,benzene impurity,bad
+cosmetic,1 4 dioxane,bad
+cosmetic,ethylene oxide,bad
+cosmetic,acrolein,bad
+cosmetic,chloroform,bad
+cosmetic,vinyl chloride,bad
+cosmetic,dichloromethane,bad
+cosmetic,nitrosamine,bad
+cosmetic,diethanolamine,bad
+cosmetic,dea,bad
+cosmetic,cocamide dea,bad
+cosmetic,lauramide dea,bad
+cosmetic,oleamide dea,bad
+cosmetic,triethanolamine high,bad
+cosmetic,tea high concentration,bad
+cosmetic,monoethanolamine,bad
+cosmetic,mea,bad
+cosmetic,peg 4 laurate impure,bad
+cosmetic,cyclic silicone d4,bad
+cosmetic,cyclotetrasiloxane,bad
+cosmetic,octamethylcyclotetrasiloxane,bad
+cosmetic,decamethylcyclopentasiloxane high,bad
+cosmetic,siloxane d4,bad
+cosmetic,polyethylene microbeads,bad
+cosmetic,polypropylene microbeads,bad
+cosmetic,carbon black impure,bad
+cosmetic,ci 19140 lake,bad
+cosmetic,ci 15985 lake,bad
+cosmetic,ci 16035 lake,bad
+cosmetic,ci 42090 lake,bad
+cosmetic,ci 17200 lake,bad
+cosmetic,red 33 lake,bad
+cosmetic,yellow 5 aluminum lake,bad
+cosmetic,red 40 aluminum lake,bad
+cosmetic,blue 1 aluminum lake,bad
+cosmetic,acid violet 43,bad
+cosmetic,acid red 33,bad
+cosmetic,basic violet 14,bad
+cosmetic,dispersed blue 1,bad
+cosmetic,solvent red 23,bad
+cosmetic,mineral oil unrefined,bad
+cosmetic,petrolatum unrefined,bad
+cosmetic,paraffin unrefined,bad
+cosmetic,sodium lauryl ether sulfate impure,bad
+cosmetic,retinyl palmitate harsh,bad
+cosmetic,thioglycolic acid harsh,bad
+cosmetic,ammonium thioglycolate,bad
+cosmetic,calcium thioglycolate,bad
+cosmetic,sodium bromate,bad
+cosmetic,potassium persulfate,bad
+cosmetic,ammonium persulfate,bad
+cosmetic,formaldehyde resin,bad
+cosmetic,tosylamide formaldehyde resin,bad
+cosmetic,dibutyl adipate,bad
+cosmetic,diethylhexyl adipate,bad
+cosmetic,triphenyl phosphate,bad
+cosmetic,tphp,bad
+cosmetic,camphor synthetic harsh,bad
+cosmetic,xylene,bad
+cosmetic,styrene,bad
+cosmetic,acrylonitrile,bad
+cosmetic,carbon tetrachloride,bad

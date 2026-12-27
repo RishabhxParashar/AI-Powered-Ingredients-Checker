@@ -1,0 +1,520 @@
+text,label,y_center,height,width,left,source
+"flavouring base [whey powder, flavouring",ingredient_body,0.283,0.029,0.898,0.06,real_val
+"(Palme), Perméat de Lactosérum (De Lait), Cacao",ingredient_body,0.365,0.044,0.627,0.129,real_val
+INGREDIENTS:,ingredient_header,0.341,0.061,0.511,0.082,real_val
+No palm oil,marketing_claim,0.122,0.059,0.68,0.28,real_val
+INGREDIENTS:,ingredient_header,0.341,0.047,0.365,0.038,real_val
+Carbohydrates 54g,nutrition,0.553,0.028,0.557,0.356,real_val
+"raw cane sugar, cocoa butter, cocoa paste,",ingredient_body,0.689,0.026,0.468,0.111,real_val
+"sodium diacetate, salt, sugar, acidifiers:",ingredient_body,0.779,0.029,0.488,0.038,real_val
+endroit sec,directions_noise,0.391,0.028,0.449,0.197,real_val
+Sodium 156.0mg,nutrition,0.744,0.035,0.293,0.361,real_val
+"Soy flakes* 33%, oat flakes*",ingredient_body,0.424,0.043,0.554,0.03,real_val
+Ingredients:,ingredient_header,0.499,0.054,0.348,0.098,real_val
+Total Fat 30g,nutrition,0.287,0.027,0.624,0.177,real_val
+Saturated Fat 2.5g,nutrition,0.52,0.036,0.42,0.425,real_val
+No preservatives,marketing_claim,0.198,0.062,0.675,0.222,real_val
+"flour, sunflower oil, sea salt,",ingredient_body,0.619,0.031,0.59,0.031,real_val
+"colza, flocons de soja toastés 7%, germe de blé",ingredient_body,0.242,0.043,0.739,0.059,real_val
+Total Sugars 17g,nutrition,0.317,0.033,0.306,0.233,real_val
+Ingredients:,ingredient_header,0.301,0.063,0.51,0.061,real_val
+ammonium carbonate acid of,ingredient_body,0.462,0.025,0.559,0.102,real_val
+No preservatives,marketing_claim,0.357,0.051,0.683,0.237,real_val
+Protein 7.3g,nutrition,0.224,0.038,0.286,0.254,real_val
+"(37%), sucre, orge (5%), farine d'orge",ingredient_body,0.657,0.042,0.586,0.035,real_val
+"huile de colza, cacao maigre en poudre",ingredient_body,0.652,0.037,0.809,0.088,real_val
+"cereals 60,4% (full grain 40,4%",ingredient_body,0.518,0.039,0.588,0.12,real_val
+Ingredients,ingredient_header,0.539,0.034,0.32,0.139,real_val
+Ingredients,ingredient_header,0.197,0.037,0.32,0.082,real_val
+No preservatives,marketing_claim,0.062,0.048,0.396,0.137,real_val
+"grains of 56,6% [wholegrain cereals (up 38,5%",ingredient_body,0.504,0.027,0.577,0.08,real_val
+"salt, sugar, dried apple",ingredient_body,0.686,0.042,0.76,0.096,real_val
+Vegetarian,marketing_claim,0.196,0.062,0.696,0.113,real_val
+Carbohydrates 62g,nutrition,0.543,0.043,0.578,0.316,real_val
+billettes de riz soufflé (farine de,ingredient_body,0.386,0.027,0.514,0.079,real_val
+Vegetarian,marketing_claim,0.401,0.058,0.357,0.283,real_val
+"Farine de blé 51,9%, pépites de",ingredient_body,0.491,0.03,0.604,0.097,real_val
+Vegetarian,marketing_claim,0.26,0.056,0.648,0.094,real_val
+"Farine de blé 60,4%, huile de",ingredient_body,0.437,0.046,0.509,0.136,real_val
+"wheat starch, maltodextrin,",ingredient_body,0.632,0.041,0.433,0.082,real_val
+Protein 8.7g,nutrition,0.219,0.038,0.691,0.506,real_val
+"lever (carbonates de potassium,",ingredient_body,0.41,0.047,0.904,0.062,real_val
+"baking powder : carbonate acid,",ingredient_body,0.726,0.044,0.488,0.113,real_val
+"chicorée, poudres à lever (carbonates de",ingredient_body,0.708,0.027,0.599,0.117,real_val
+"palm oil, glucose syrup, partially",ingredient_body,0.462,0.036,0.751,0.074,real_val
+"honey, baking powders: ammonium",ingredient_body,0.638,0.045,0.645,0.077,real_val
+Ingredients Céréales complètes (48%),ingredient_header,0.379,0.048,0.422,0.104,real_val
+Sodium 68.0mg,nutrition,0.786,0.028,0.512,0.349,real_val
+Saturated Fat 2.2g,nutrition,0.628,0.036,0.307,0.496,real_val
+Sodium 108.0mg,nutrition,0.474,0.027,0.358,0.306,real_val
+Energy 338 kcal,nutrition,0.207,0.043,0.435,0.549,real_val
+"niacine, fer, riboflavine,",ingredient_body,0.491,0.041,0.736,0.119,real_val
+"Flocons d'avoine* complète, Raisins secs* 16%",ingredient_body,0.514,0.046,0.766,0.09,real_val
+"entières, morceaux de noix de cajou, noisettes",ingredient_body,0.731,0.031,0.624,0.045,real_val
+Total Fat 15g,nutrition,0.414,0.028,0.33,0.382,real_val
+Energy 365 kcal,nutrition,0.442,0.038,0.348,0.279,real_val
+Sodium 248.0mg,nutrition,0.664,0.041,0.474,0.151,real_val
+"vitamine D, vitamine B12,",ingredient_body,0.555,0.027,0.595,0.136,real_val
+"thiamine, vitamine B6, acide",ingredient_body,0.274,0.043,0.649,0.062,real_val
+Conseil : conservez Cruesli Chocolat au Lait,directions_noise,0.536,0.034,0.615,0.226,real_val
+No lactose,marketing_claim,0.136,0.037,0.408,0.132,real_val
+"Ingredients: Farine de maïs (80%), sucre, sirop",ingredient_header,0.342,0.048,0.377,0.047,real_val
+Total Fat 21.3g,nutrition,0.6,0.04,0.374,0.462,real_val
+et de la lumière.,directions_noise,0.861,0.041,0.346,0.127,real_val
+"flour 20%, sugar, rapeseed",ingredient_body,0.243,0.042,0.805,0.042,real_val
+"Figues* séchées 8% (figues*, farine de",ingredient_body,0.3,0.031,0.571,0.035,real_val
+"(sunflower, palm, corn) in varying",ingredient_body,0.571,0.028,0.915,0.111,real_val
+No artificial flavors,marketing_claim,0.29,0.062,0.331,0.053,real_val
+"de pommes séchées,",ingredient_body,0.293,0.034,0.59,0.125,real_val
+Total Fat 25g,nutrition,0.182,0.029,0.312,0.256,real_val
+Total Sugars 16g,nutrition,0.197,0.04,0.695,0.147,real_val
+No colorings,marketing_claim,0.162,0.051,0.45,0.291,real_val
+(14%) (amandes effilées et,ingredient_body,0.734,0.029,0.452,0.121,real_val
+Energy 358.571428571429 kcal,nutrition,0.43,0.041,0.539,0.295,real_val
+Total Fat 17g,nutrition,0.254,0.024,0.423,0.449,real_val
+frais et sec. Après,directions_noise,0.406,0.039,0.255,0.096,real_val
+Ingredients:,ingredient_header,0.218,0.043,0.484,0.045,real_val
+No artificial flavors,marketing_claim,0.089,0.033,0.55,0.3,real_val
+"nuts 1%, honey, natural",ingredient_body,0.505,0.043,0.467,0.054,real_val
+"carbonates), acidity corrector",ingredient_body,0.241,0.045,0.651,0.036,real_val
+sour cream and onion,ingredient_body,0.679,0.046,0.781,0.051,real_val
+"de noix du brésil, éclats de noix de pécan),",ingredient_body,0.719,0.027,0.647,0.104,real_val
+Made with:,ingredient_header,0.549,0.049,0.333,0.135,real_val
+"Maigre en Poudre, Emulsifiant (E322-Lécithine",ingredient_body,0.488,0.042,0.71,0.086,real_val
+"whole barley flour 4,9%,",ingredient_body,0.253,0.03,0.658,0.123,real_val
+Total Fat 31g,nutrition,0.645,0.041,0.469,0.087,real_val
+Made with:,ingredient_header,0.291,0.039,0.381,0.057,real_val
+(citric acid),ingredient_body,0.52,0.039,0.669,0.079,real_val
+"riz, Flocons d'épeautre* complet",ingredient_body,0.467,0.043,0.649,0.042,real_val
+Carbohydrates 66g,nutrition,0.803,0.04,0.687,0.161,real_val
+"proportions, wheat flour, corn flour, rice",ingredient_body,0.402,0.032,0.834,0.089,real_val
+Total Fat 19g,nutrition,0.292,0.027,0.517,0.535,real_val
+Vegetarian,marketing_claim,0.244,0.034,0.71,0.092,real_val
+"vegetable fat: palm, whey (milk),",ingredient_body,0.545,0.039,0.732,0.125,real_val
+No palm oil,marketing_claim,0.387,0.035,0.32,0.202,real_val
+Protein 7.7g,nutrition,0.659,0.037,0.407,0.103,real_val
+"(cocoa mass², sugar, cocoa",ingredient_body,0.261,0.026,0.749,0.092,real_val
+Carbohydrates 51g,nutrition,0.533,0.037,0.318,0.198,real_val
+colorant (caroténoïdes).,ingredient_body,0.617,0.033,0.718,0.133,real_val
+Total Fat 2.4g,nutrition,0.477,0.037,0.497,0.434,real_val
+"Farine complète de BLE 33%, farine de",ingredient_body,0.51,0.028,0.876,0.126,real_val
+"folique, vitamine D, vitamine B12.",ingredient_body,0.264,0.029,0.441,0.133,real_val
+Total Fat 1.3g,nutrition,0.749,0.04,0.674,0.237,real_val
+dans un endroit sec et frais,directions_noise,0.711,0.039,0.266,0.08,real_val
+"18,9%, farine de blé 17,2%, huile",ingredient_body,0.537,0.047,0.589,0.114,real_val
+"riboflavine, thiamine, acide folique,",ingredient_body,0.595,0.046,0.857,0.067,real_val
+"raisins secs 10%, farine de soja, pâte",ingredient_body,0.666,0.038,0.559,0.138,real_val
+"Farine de blé 59,4%, sucre non",ingredient_body,0.665,0.029,0.835,0.091,real_val
+"inverted sugar syrup, salt. may also",ingredient_body,0.745,0.041,0.564,0.093,real_val
+"whole oatmeal 45%, crispy",ingredient_body,0.591,0.042,0.78,0.054,real_val
+"déshydratées 2,6%, cassis déshydratés",ingredient_body,0.339,0.045,0.915,0.135,real_val
+Ingredients,ingredient_header,0.347,0.034,0.233,0.108,real_val
+Vegetarian,marketing_claim,0.115,0.06,0.485,0.244,real_val
+"INGREDIENTS: Potatoes, sunflower oil, sea",ingredient_header,0.44,0.065,0.447,0.118,real_val
+Saturated Fat 2.7g,nutrition,0.787,0.026,0.288,0.2,real_val
+Ingredients,ingredient_header,0.483,0.054,0.413,0.033,real_val
+"Flocons d'avoine* complète, Flocons",ingredient_body,0.688,0.041,0.489,0.108,real_val
+"of 6,2%, whole meal flour of",ingredient_body,0.285,0.025,0.801,0.062,real_val
+"disodium guanylate, disodium inosinate)",ingredient_body,0.62,0.025,0.79,0.074,real_val
+Wholemeal Barley Flour) -,ingredient_body,0.45,0.03,0.585,0.039,real_val
+"inverted sugar syrup, salt, baking powder",ingredient_body,0.651,0.025,0.464,0.058,real_val
+Total Sugars 18g,nutrition,0.295,0.044,0.624,0.25,real_val
+"honey), chocolate corn petals 7% [corn",ingredient_body,0.465,0.026,0.633,0.103,real_val
+Energy 483 kcal,nutrition,0.354,0.036,0.4,0.096,real_val
+"(16%), sugar, baking",ingredient_body,0.501,0.047,0.56,0.063,real_val
+Carbohydrates 27.5g,nutrition,0.229,0.043,0.656,0.354,real_val
+"in varying proportions, wheat flour,",ingredient_body,0.457,0.039,0.689,0.047,real_val
+Total Fat 1.5g,nutrition,0.593,0.033,0.439,0.225,real_val
+Sodium 520.0mg,nutrition,0.207,0.045,0.315,0.511,real_val
+Carbohydrates 63g,nutrition,0.362,0.034,0.519,0.194,real_val
+INGREDIENTS:,ingredient_header,0.371,0.036,0.293,0.043,real_val
+"BARLEY malt vinegar, potato starch,",ingredient_body,0.349,0.037,0.502,0.124,real_val
+Total Fat 18g,nutrition,0.407,0.026,0.543,0.205,real_val
+Conseil : conservez Cruesli Mélange de,directions_noise,0.375,0.03,0.682,0.058,real_val
+"26%, wheat flakes* 25%, raisins* 8%",ingredient_body,0.632,0.044,0.71,0.103,real_val
+Carbohydrates 54g,nutrition,0.755,0.045,0.498,0.097,real_val
+"niacin, thiamine), palm oil, whole wheat flour",ingredient_body,0.709,0.04,0.822,0.059,real_val
+"Dehydrated potatoes, sunflower oil,",ingredient_body,0.401,0.04,0.692,0.089,real_val
+"lyophilisés* 1%, Cranberries",ingredient_body,0.472,0.024,0.549,0.086,real_val
+Carbohydrates 54g,nutrition,0.811,0.035,0.462,0.18,real_val
+No palm oil,marketing_claim,0.26,0.069,0.332,0.27,real_val
+"sunflower oil, fructose,",ingredient_body,0.579,0.028,0.454,0.079,real_val
+Energy 463.636363636364 kcal,nutrition,0.781,0.03,0.584,0.151,real_val
+"wheat flour 34%, fig paste 26%, sugar,",ingredient_body,0.461,0.032,0.472,0.048,real_val
+"corn flour, rice flour, sour cream & onion",ingredient_body,0.285,0.026,0.88,0.137,real_val
+Protein 6.7g,nutrition,0.674,0.042,0.384,0.487,real_val
+"sunflower oil totally powder, sour",ingredient_body,0.326,0.048,0.653,0.127,real_val
+Sodium 280.0mg,nutrition,0.265,0.032,0.31,0.165,real_val
+Vegetarian,marketing_claim,0.327,0.042,0.305,0.276,real_val
+"flavours, antioxidant",ingredient_body,0.614,0.031,0.711,0.082,real_val
+实验-Ingredients-EN,ingredient_body,0.69,0.043,0.456,0.125,real_val
+Saturated Fat 2.6g,nutrition,0.465,0.029,0.44,0.54,real_val
+"sucre, fruits à coque",ingredient_body,0.366,0.025,0.862,0.092,real_val
+Total Fat 19g,nutrition,0.318,0.035,0.599,0.538,real_val
+"oatmeal - 33% (whole oats - 26%,",ingredient_body,0.484,0.029,0.589,0.08,real_val
+"petals, raw cane sugar, sea salt, butt malt,",ingredient_body,0.442,0.028,0.881,0.037,real_val
+Energy 527 kcal,nutrition,0.197,0.036,0.442,0.45,real_val
+Total Fat 14g,nutrition,0.514,0.034,0.704,0.071,real_val
+Vegetarian,marketing_claim,0.375,0.033,0.411,0.266,real_val
+Saturated Fat 0.3g,nutrition,0.662,0.028,0.437,0.438,real_val
+Total Fat 30g,nutrition,0.722,0.033,0.668,0.411,real_val
+"(flocons d'avoine, farine d'avoine),",ingredient_body,0.556,0.044,0.89,0.042,real_val
+"oligofructose, pecans 1, 5%,",ingredient_body,0.245,0.047,0.463,0.109,real_val
+"flour (55%) (wheat flour, calcium, iron,",ingredient_body,0.488,0.037,0.693,0.104,real_val
+Total Sugars 4.5g,nutrition,0.283,0.034,0.506,0.464,real_val
+"antioxidant: rosemary extract,",ingredient_body,0.582,0.025,0.793,0.054,real_val
+"sugar, whey, lactose ( milk ),",ingredient_body,0.37,0.038,0.444,0.061,real_val
+"de Soja), Poudre à Lever (E500ii),",ingredient_body,0.584,0.033,0.716,0.037,real_val
+Ingredients,ingredient_header,0.363,0.044,0.305,0.09,real_val
+Made with:,ingredient_header,0.207,0.068,0.364,0.074,real_val
+complète de grand épeautre (blé),ingredient_body,0.346,0.03,0.705,0.057,real_val
+"potatoes (france) (60.9%),",ingredient_body,0.311,0.044,0.814,0.128,real_val
+"starches, sugar, salt,",ingredient_body,0.478,0.041,0.734,0.047,real_val
+Made with:,ingredient_header,0.348,0.066,0.483,0.059,real_val
+Sodium 88.0mg,nutrition,0.313,0.031,0.397,0.101,real_val
+"starch, maltodextrin, flavour",ingredient_body,0.591,0.039,0.575,0.078,real_val
+"powder (from milk), skimmed milk powder,",ingredient_body,0.419,0.047,0.907,0.128,real_val
+(4.7%) - Starches (Wheat) - Glucose Syrup -,ingredient_body,0.279,0.043,0.714,0.104,real_val
+Vegetarian,marketing_claim,0.192,0.068,0.602,0.065,real_val
+Protein 6g,nutrition,0.79,0.036,0.625,0.408,real_val
+Sodium 440.0mg,nutrition,0.506,0.04,0.41,0.068,real_val
+Carbohydrates 64g,nutrition,0.493,0.045,0.418,0.238,real_val
+"1,5%, fibre de blé,",ingredient_body,0.281,0.045,0.872,0.09,real_val
+No preservatives,marketing_claim,0.301,0.061,0.404,0.09,real_val
+À conserver dans un,directions_noise,0.628,0.026,0.532,0.041,real_val
+"sunflower oil, corn starch, potato",ingredient_body,0.732,0.042,0.836,0.129,real_val
+"de raisins 3,3%, fibres de",ingredient_body,0.773,0.037,0.819,0.042,real_val
+Saturated Fat 3.1g,nutrition,0.81,0.042,0.513,0.381,real_val
+"huile de colza*, sucre de canne* non raffiné,",ingredient_body,0.607,0.04,0.463,0.098,real_val
+"(milk), paprika powder,",ingredient_body,0.294,0.042,0.715,0.072,real_val
+"(lécithine de SOJA)],huile de",ingredient_body,0.538,0.028,0.624,0.106,real_val
+Saturated Fat 6.4g,nutrition,0.256,0.04,0.589,0.124,real_val
+"(soy)), unrefined sugar,",ingredient_body,0.383,0.027,0.743,0.08,real_val
+"wheat flour, rice flour, brazil",ingredient_body,0.504,0.042,0.765,0.101,real_val
+Vegetarian,marketing_claim,0.411,0.052,0.529,0.281,real_val
+Total Sugars 32g,nutrition,0.576,0.042,0.685,0.085,real_val
+Total Sugars 40g,nutrition,0.679,0.037,0.348,0.124,real_val
+"grillées en morceaux, morceaux",ingredient_body,0.751,0.031,0.666,0.041,real_val
+"abricots secs hachés, tranches",ingredient_body,0.492,0.041,0.757,0.138,real_val
+"lécithines (soja)), sucre non raffiné, huile de",ingredient_body,0.73,0.033,0.891,0.052,real_val
+Vegetarian,marketing_claim,0.184,0.056,0.599,0.156,real_val
+Ingredients:,ingredient_header,0.222,0.05,0.492,0.068,real_val
+"Ingredients Dehydrated potatoes, vegetable",ingredient_header,0.26,0.065,0.505,0.074,real_val
+Total Sugars 49g,nutrition,0.692,0.04,0.417,0.047,real_val
+Protein 6.5g,nutrition,0.316,0.028,0.606,0.421,real_val
+"sunflower oil (31%), melted jura cheese",ingredient_body,0.652,0.025,0.733,0.122,real_val
+"Made with: Riz (47%), blé complet",ingredient_header,0.472,0.044,0.44,0.099,real_val
+Made with:,ingredient_header,0.52,0.051,0.237,0.086,real_val
+"Mass, Cocoa Butter, Emulsifier: Soya",ingredient_body,0.649,0.028,0.848,0.129,real_val
+Protein 5.2g,nutrition,0.295,0.029,0.697,0.288,real_val
+No GMOs,marketing_claim,0.299,0.047,0.654,0.094,real_val
+Cereals (Wheat Flour (33%) - Wholemeal,ingredient_body,0.362,0.045,0.492,0.081,real_val
+Saturated Fat 0.3g,nutrition,0.356,0.046,0.697,0.078,real_val
+"Wholegrain Wheat (88%), Plain",ingredient_body,0.301,0.028,0.649,0.058,real_val
+Energy 440 kcal,nutrition,0.741,0.034,0.495,0.337,real_val
+Saturated Fat 1.6g,nutrition,0.308,0.046,0.359,0.431,real_val
+"pdo comté), salt, whey powder,",ingredient_body,0.776,0.034,0.918,0.13,real_val
+Sodium 480.0mg,nutrition,0.19,0.029,0.343,0.459,real_val
+No artificial flavors,marketing_claim,0.303,0.066,0.574,0.055,real_val
+"potassium, protéine végétale hydrolysée,",ingredient_body,0.493,0.044,0.604,0.134,real_val
+powdered malt barley vinegar. May,ingredient_body,0.762,0.048,0.754,0.108,real_val
+No colorings,marketing_claim,0.294,0.057,0.74,0.244,real_val
+Ingredients,ingredient_header,0.272,0.052,0.345,0.096,real_val
+Saturated Fat 3.6g,nutrition,0.452,0.04,0.568,0.166,real_val
+Protein 5.8g,nutrition,0.611,0.031,0.29,0.17,real_val
+"(redcurrants*, blackcurrants*,",ingredient_body,0.462,0.032,0.656,0.13,real_val
+"flour, sour cream & onion",ingredient_body,0.623,0.031,0.828,0.071,real_val
+Total Fat 20g,nutrition,0.747,0.038,0.647,0.354,real_val
+Protein 1.4g,nutrition,0.308,0.036,0.414,0.358,real_val
+Conserver dans un,directions_noise,0.814,0.041,0.517,0.058,real_val
+"(1,5%)",ingredient_body,0.395,0.031,0.45,0.115,real_val
+Sodium 440.0mg,nutrition,0.434,0.035,0.692,0.531,real_val
+No artificial flavors,marketing_claim,0.247,0.064,0.644,0.07,real_val
+No preservatives,marketing_claim,0.378,0.051,0.681,0.231,real_val
+"chocolate 27% sugar, cocoa",ingredient_body,0.459,0.033,0.658,0.1,real_val
+"lever (tartrates de potassium, carbonates de",ingredient_body,0.456,0.045,0.853,0.115,real_val
+whole-wheat flour d' barley,ingredient_body,0.61,0.034,0.84,0.084,real_val
+"Potatoes (62.9%), sunflower oil (31%), wheat",ingredient_body,0.52,0.046,0.479,0.115,real_val
+"magnésium, émulsifiant lécithines, poudres à",ingredient_body,0.268,0.029,0.678,0.035,real_val
+"powder, onion powder,",ingredient_body,0.727,0.032,0.882,0.035,real_val
+"8% (raisins*, huile de tournesol*),",ingredient_body,0.691,0.037,0.784,0.088,real_val
+Total Fat 8.8g,nutrition,0.324,0.026,0.652,0.227,real_val
+Saturated Fat 3.1g,nutrition,0.745,0.028,0.685,0.549,real_val
+Carbohydrates 73g,nutrition,0.441,0.029,0.65,0.098,real_val
+"(sunflower, rapeseed), rice flour, corn flour,",ingredient_body,0.317,0.037,0.424,0.102,real_val
+Made with:,ingredient_header,0.283,0.067,0.228,0.05,real_val
+"Ingredients: Farine de Blé, Sucre, Huile",ingredient_header,0.256,0.067,0.346,0.136,real_val
+"potassium chloride, sugar, garlic powder,",ingredient_body,0.706,0.026,0.894,0.115,real_val
+No palm oil,marketing_claim,0.384,0.05,0.404,0.066,real_val
+"de canne*, pâte de",ingredient_body,0.624,0.039,0.79,0.065,real_val
+Protein 6.4g,nutrition,0.635,0.035,0.335,0.083,real_val
+Sodium 137.8mg,nutrition,0.672,0.033,0.61,0.394,real_val
+Ingredients:,ingredient_header,0.527,0.063,0.36,0.051,real_val
+"rye is 3,4%, spelt wholemeal",ingredient_body,0.388,0.037,0.504,0.08,real_val
+"Container traces of milk, celery,",ingredient_body,0.537,0.031,0.57,0.047,real_val
+endroit frais et sec.,directions_noise,0.262,0.04,0.471,0.239,real_val
+"4,9%, pépites de",ingredient_body,0.24,0.032,0.43,0.132,real_val
+"flour, acidity regulator:",ingredient_body,0.62,0.029,0.726,0.106,real_val
+"flocons de soja toastés 10,3%, farine",ingredient_body,0.76,0.03,0.474,0.078,real_val
+"natural flavouring, cream powder",ingredient_body,0.462,0.04,0.85,0.04,real_val
+"starch, whey, salt, sugar, natural flavor,",ingredient_body,0.659,0.03,0.821,0.054,real_val
+"spelt flour (wheat) 1%), wheat",ingredient_body,0.616,0.036,0.542,0.102,real_val
+"Flavouring, Iron, Niacin, Thiamin (B1),",ingredient_body,0.34,0.027,0.582,0.057,real_val
+"unrefined cane sugar*, rapeseed oil*,",ingredient_body,0.742,0.042,0.678,0.091,real_val
+skimmed milk powder,ingredient_body,0.582,0.045,0.642,0.106,real_val
+"sustainable palm, rapeseed} in varying",ingredient_body,0.274,0.044,0.615,0.115,real_val
+"1,4%, arôme naturel de",ingredient_body,0.523,0.044,0.457,0.12,real_val
+"potassium, carbonates",ingredient_body,0.558,0.024,0.553,0.044,real_val
+No artificial colors,marketing_claim,0.42,0.061,0.543,0.242,real_val
+"lentil flour (37%), vegetable oils",ingredient_body,0.658,0.042,0.487,0.139,real_val
+Ingredients,ingredient_header,0.513,0.061,0.271,0.039,real_val
+"chocolat 14,6% (pâte de cacao, sucre, beurre",ingredient_body,0.76,0.041,0.809,0.048,real_val
+% (the equivalent skim milk 13 %) - salt -,ingredient_body,0.398,0.038,0.896,0.087,real_val
+Total Sugars 1g,nutrition,0.258,0.028,0.341,0.443,real_val
+"colza, farine de maïs, fibre végétale,",ingredient_body,0.56,0.044,0.541,0.107,real_val
+"poudre, pâte de cacao,",ingredient_body,0.273,0.047,0.47,0.114,real_val
+"de cacao, cacao maigre en poudre, émulsifiant :",ingredient_body,0.714,0.047,0.463,0.083,real_val
+"in varying proportions),",ingredient_body,0.546,0.031,0.882,0.105,real_val
+Saturated Fat 0.857142857142857g,nutrition,0.401,0.025,0.326,0.252,real_val
+Carbohydrates 56g,nutrition,0.787,0.044,0.554,0.378,real_val
+Energy 392 kcal,nutrition,0.734,0.031,0.335,0.228,real_val
+"maize flour, rice flour,",ingredient_body,0.244,0.045,0.809,0.137,real_val
+antioxidant (extracts of rosemary).,ingredient_body,0.725,0.035,0.448,0.045,real_val
+"natural flavouring, dextrose, pepper",ingredient_body,0.716,0.031,0.857,0.126,real_val
+No preservatives,marketing_claim,0.24,0.056,0.544,0.294,real_val
+"de glucose, fibre de maïs, miel (2%), extrait",ingredient_body,0.441,0.031,0.624,0.067,real_val
+"oils (sunflower, palm, corn)",ingredient_body,0.395,0.041,0.804,0.077,real_val
+No gluten,marketing_claim,0.109,0.058,0.645,0.291,real_val
+endroit sec,directions_noise,0.287,0.049,0.633,0.139,real_val
+"emulsifier: soy lecithin), sugar,",ingredient_body,0.647,0.042,0.644,0.132,real_val
+Total Sugars 8.2g,nutrition,0.736,0.04,0.706,0.346,real_val
+"wheat flour 48%, milk",ingredient_body,0.284,0.048,0.745,0.033,real_val
+"root extract, isolated soy protein,",ingredient_body,0.319,0.029,0.721,0.114,real_val
+"Arôme Artificiel (Vanilline), Sel. Contient:",ingredient_body,0.598,0.027,0.566,0.124,real_val
+"aromatisante piment doux (sucre, arômes,",ingredient_body,0.329,0.035,0.625,0.104,real_val
+Ingredients:,ingredient_header,0.245,0.046,0.431,0.085,real_val
+"Kernel, Rapeseed) - Fat Reduced Cocoa Powder",ingredient_body,0.268,0.033,0.722,0.034,real_val
+"paprika en poudre, oignon",ingredient_body,0.772,0.035,0.561,0.072,real_val
+Saturated Fat 1.4g,nutrition,0.462,0.036,0.481,0.408,real_val
+Total Sugars 17g,nutrition,0.223,0.027,0.376,0.273,real_val
+"(sunflower, corn), wheat flour , seasoning",ingredient_body,0.707,0.034,0.901,0.129,real_val
+"(wheat flour full of 19,4%,",ingredient_body,0.269,0.033,0.425,0.045,real_val
+Energy 352 kcal,nutrition,0.235,0.045,0.31,0.308,real_val
+"vegetable fats (palm, shea",ingredient_body,0.736,0.03,0.871,0.106,real_val
+"(sodium carbonates, ammonium",ingredient_body,0.303,0.043,0.852,0.121,real_val
+Carbohydrates 60g,nutrition,0.796,0.027,0.694,0.112,real_val
+"lentil flour 40%, potato starch, potato",ingredient_body,0.742,0.044,0.554,0.05,real_val
+No artificial flavors,marketing_claim,0.212,0.07,0.778,0.189,real_val
+"syrup, chocolate (3.5%) {sugar, cocoa mass^},",ingredient_body,0.498,0.047,0.569,0.073,real_val
+Vegetarian,marketing_claim,0.228,0.058,0.434,0.14,real_val
+Vegetarian,marketing_claim,0.415,0.043,0.672,0.164,real_val
+Made with: buckwheat flour (france),ingredient_header,0.537,0.067,0.267,0.102,real_val
+"maïs, jus concentré de citron,",ingredient_body,0.406,0.046,0.818,0.125,real_val
+"de blé* complet, Raisins*",ingredient_body,0.482,0.024,0.46,0.058,real_val
+"seasoning (onion powder,",ingredient_body,0.604,0.048,0.712,0.118,real_val
+"tournesol,sucre,BLÉ",ingredient_body,0.494,0.025,0.564,0.061,real_val
+Total Sugars 2.3g,nutrition,0.214,0.027,0.552,0.384,real_val
+Sodium 680.0mg,nutrition,0.241,0.029,0.314,0.343,real_val
+"tomato, persil, onion, garlic,",ingredient_body,0.343,0.03,0.798,0.114,real_val
+Protein 25.6g,nutrition,0.379,0.034,0.305,0.464,real_val
+Ingredients:,ingredient_header,0.404,0.036,0.431,0.124,real_val
+"(64,5%), sunflower oil (34%), guérande salt",ingredient_body,0.716,0.035,0.745,0.113,real_val
+Ingredients,ingredient_header,0.449,0.04,0.221,0.033,real_val
+pépites de chocolat noir* 9% (sucre,ingredient_body,0.671,0.041,0.461,0.047,real_val
+"whole rye flour 3,4%, wholemeal",ingredient_body,0.279,0.034,0.735,0.051,real_val
+"(raisins*, sunflower oil*), dates* 5%",ingredient_body,0.707,0.035,0.662,0.067,real_val
+No gluten,marketing_claim,0.247,0.05,0.284,0.136,real_val
+No colorings,marketing_claim,0.232,0.048,0.623,0.173,real_val
+Energy 480 kcal,nutrition,0.489,0.042,0.581,0.192,real_val
+"maltée, sel, extrait de malt d'orge,",ingredient_body,0.535,0.044,0.508,0.116,real_val
+Total Fat 14g,nutrition,0.351,0.036,0.716,0.316,real_val
+"(raisins secs, raisins de sultane,",ingredient_body,0.343,0.026,0.636,0.077,real_val
+"oil, chocolate chips 9,9%",ingredient_body,0.458,0.047,0.705,0.094,real_val
+Total Fat 16g,nutrition,0.577,0.029,0.682,0.113,real_val
+"chocolate pieces (8%) (sugar, cocoa paste,",ingredient_body,0.594,0.028,0.806,0.084,real_val
+"complète de blé 9,3%, pâte de",ingredient_body,0.633,0.032,0.723,0.086,real_val
+"naturel, niacine, fer, vitamine B6,",ingredient_body,0.291,0.04,0.562,0.11,real_val
+Protein 13g,nutrition,0.52,0.044,0.645,0.171,real_val
+"Lecithin, Flavouring), Sugar, Salt,",ingredient_body,0.687,0.036,0.463,0.104,real_val
+Energy 448 kcal,nutrition,0.463,0.042,0.672,0.258,real_val
+filling (vegetable oils {certified,ingredient_body,0.356,0.034,0.585,0.081,real_val
+"colza, sucre non raffiné, pâte de raisins 6,9%,",ingredient_body,0.259,0.043,0.777,0.102,real_val
+Saturated Fat 1.4g,nutrition,0.431,0.027,0.435,0.274,real_val
+"natural flavouring, dried",ingredient_body,0.735,0.027,0.834,0.129,real_val
+No preservatives,marketing_claim,0.347,0.065,0.315,0.262,real_val
+"roasted peanuts (39%), chicory",ingredient_body,0.633,0.044,0.828,0.056,real_val
+"paprika seasoning (sugar, paprika",ingredient_body,0.746,0.041,0.476,0.119,real_val
+"(blé), Pétales de maïs*,",ingredient_body,0.729,0.038,0.428,0.087,real_val
+Ingredients:,ingredient_header,0.437,0.055,0.52,0.091,real_val
+Saturated Fat 4.5g,nutrition,0.459,0.025,0.428,0.386,real_val
+"(dates*, rice flour*),",ingredient_body,0.652,0.033,0.886,0.126,real_val
+Saturated Fat 4.8g,nutrition,0.452,0.036,0.565,0.503,real_val
+À conserver dans un,directions_noise,0.86,0.031,0.512,0.145,real_val
+exhausteurs de goût (glutamate,ingredient_body,0.368,0.035,0.562,0.112,real_val
+"Flocons de blé* complet,",ingredient_body,0.585,0.026,0.804,0.102,real_val
+"Tenir au sec, à l'abri de la chaleur",directions_noise,0.279,0.029,0.256,0.207,real_val
+"cheese powder (milk), tomato",ingredient_body,0.56,0.038,0.506,0.099,real_val
+Total Sugars 20g,nutrition,0.709,0.026,0.353,0.197,real_val
+"INGREDIENTS: whole rye flour (110 g*), salt,",ingredient_header,0.218,0.044,0.309,0.079,real_val
+Energy 462 kcal,nutrition,0.353,0.03,0.333,0.138,real_val
+"roasted almonds 6,6%, wheat germ 5,1%,",ingredient_body,0.742,0.046,0.425,0.098,real_val
+Total Sugars 14g,nutrition,0.505,0.046,0.524,0.239,real_val
+"chocolat 4,9% (sucre, pâte de cacao, beurre",ingredient_body,0.715,0.044,0.574,0.036,real_val
+Sodium 433.0mg,nutrition,0.305,0.036,0.312,0.297,real_val
+"OAT, rice), chocolate and HAZELNUT flavoured",ingredient_body,0.284,0.028,0.612,0.047,real_val
+Protein 4.3g,nutrition,0.478,0.033,0.516,0.532,real_val
+"% - skimmed milk powder 1,3",ingredient_body,0.527,0.038,0.504,0.138,real_val
+sodium - corrector of acidity : citric acid -,ingredient_body,0.619,0.027,0.493,0.065,real_val
+"Riboflavin (B2), Folic Acid, Vitamin D.",ingredient_body,0.381,0.03,0.797,0.135,real_val
+Saturated Fat 1.6g,nutrition,0.602,0.024,0.514,0.25,real_val
+No preservatives,marketing_claim,0.335,0.065,0.568,0.241,real_val
+Made with:,ingredient_header,0.27,0.057,0.31,0.121,real_val
+"corn (72%), rapeseed oil, cheese",ingredient_body,0.362,0.047,0.679,0.061,real_val
+"Chocolate (12%) (Sugar, Cocoa",ingredient_body,0.341,0.042,0.815,0.092,real_val
+"monosodique, guanylate disodique), chlorure de",ingredient_body,0.482,0.037,0.575,0.119,real_val
+"d'avoine, flocons de blé, flocons de blé",ingredient_body,0.601,0.029,0.486,0.133,real_val
+"wheat flour, sugar, butter (18%),",ingredient_body,0.411,0.041,0.8,0.126,real_val
+"figues 6,1%, germe de blé",ingredient_body,0.448,0.038,0.547,0.108,real_val
+"Farine de blé 43,9%, huile de colza,",ingredient_body,0.586,0.034,0.911,0.089,real_val
+Protein 7.1g,nutrition,0.439,0.028,0.486,0.105,real_val
+No colorings,marketing_claim,0.165,0.06,0.488,0.171,real_val
+"(raisins secs*, huile de tournesol*),",ingredient_body,0.667,0.033,0.868,0.089,real_val
+"ammonium carbonates),",ingredient_body,0.613,0.036,0.66,0.092,real_val
+"oatmeal* 40%, wheat flour*,",ingredient_body,0.252,0.032,0.475,0.118,real_val
+"wheat flour, corn flour, rice flour,",ingredient_body,0.685,0.03,0.593,0.06,real_val
+Total Fat 23g,nutrition,0.705,0.044,0.412,0.328,real_val
+Noix dans un endroit sec et frais pour,directions_noise,0.091,0.024,0.428,0.238,real_val
+Ingredients:,ingredient_header,0.42,0.06,0.261,0.062,real_val
+"potato maltodextrin, apple juice powder,",ingredient_body,0.479,0.04,0.778,0.084,real_val
+"carbonates, sodium carbonates,",ingredient_body,0.242,0.029,0.559,0.107,real_val
+Sodium 64.0mg,nutrition,0.439,0.035,0.674,0.399,real_val
+"magnésium, sucre, amidon de",ingredient_body,0.691,0.038,0.494,0.044,real_val
+"powders (sodium carbonates, malic acid,",ingredient_body,0.748,0.048,0.806,0.108,real_val
+"dried potato, vegetable oils",ingredient_body,0.483,0.027,0.445,0.134,real_val
+"5,3%, amidon de blé, oranges déshydratées",ingredient_body,0.64,0.037,0.634,0.031,real_val
+Sodium 440.0mg,nutrition,0.239,0.044,0.639,0.491,real_val
+Sodium 0.0mg,nutrition,0.678,0.035,0.328,0.297,real_val
+No preservatives,marketing_claim,0.373,0.066,0.327,0.293,real_val
+Total Sugars 26g,nutrition,0.687,0.028,0.315,0.484,real_val
+"(ammonium and sodium carbonates, citric acid),",ingredient_body,0.779,0.042,0.637,0.041,real_val
+"de malt d'orge, sel, arôme",ingredient_body,0.563,0.043,0.744,0.037,real_val
+"(13%) [sucre, LAIT en",ingredient_body,0.401,0.038,0.634,0.093,real_val
+Carbohydrates 60g,nutrition,0.797,0.044,0.612,0.392,real_val
+"fat reduced cocoa powder^, MILK",ingredient_body,0.721,0.044,0.689,0.111,real_val
+puffed rice beads* (rice,ingredient_body,0.419,0.034,0.651,0.118,real_val
+freeze-dried red fruits* 1.4%,ingredient_body,0.77,0.03,0.611,0.124,real_val
+"green pepper, cheese (mozzarella), basil",ingredient_body,0.608,0.027,0.469,0.099,real_val
+Saturated Fat 7.8g,nutrition,0.582,0.032,0.313,0.445,real_val
+No gluten,marketing_claim,0.383,0.05,0.685,0.213,real_val
+Sodium 12.0mg,nutrition,0.212,0.046,0.648,0.534,real_val
+"naturel de figue, poudres à",ingredient_body,0.314,0.032,0.894,0.052,real_val
+Total Sugars 3.7g,nutrition,0.499,0.038,0.407,0.528,real_val
+Made with:,ingredient_header,0.372,0.043,0.269,0.133,real_val
+Total Sugars 2g,nutrition,0.588,0.032,0.632,0.386,real_val
+"wheat flour 72 % - sugar - butter 13,6",ingredient_body,0.664,0.044,0.823,0.093,real_val
+"AVOINE complète (37%),chocolat au lait*",ingredient_body,0.574,0.043,0.61,0.13,real_val
+"cider vinegar, dried spirit vinegar,",ingredient_body,0.665,0.037,0.684,0.07,real_val
+"Flocons d'épeautre complet* (blé), Flocons",ingredient_body,0.432,0.04,0.442,0.138,real_val
+"Farine complète de blé 26,5%, farine de blé",ingredient_body,0.376,0.03,0.733,0.095,real_val
+"proportions, sugar, glucose",ingredient_body,0.751,0.024,0.86,0.093,real_val
+Ingredients:,ingredient_header,0.466,0.033,0.302,0.139,real_val
+"Ingredients: Maïs (72%), huile de colza, base",ingredient_header,0.24,0.062,0.451,0.119,real_val
+FR-BIO-01,marketing_claim,0.066,0.061,0.548,0.122,real_val
+"cacao*, beurre de cacao*),",ingredient_body,0.298,0.024,0.574,0.07,real_val
+Ingredients,ingredient_header,0.495,0.063,0.478,0.072,real_val
+"mass, cocoa butter, whey",ingredient_body,0.62,0.026,0.843,0.101,real_val
+Total Fat 16g,nutrition,0.494,0.034,0.439,0.495,real_val
+Carbohydrates 59g,nutrition,0.573,0.029,0.463,0.379,real_val
+Saturated Fat 2.8g,nutrition,0.33,0.044,0.533,0.335,real_val
+Total Sugars 29g,nutrition,0.767,0.027,0.339,0.277,real_val
+"de tournesol oléique, sucre de canne,",ingredient_body,0.504,0.041,0.79,0.081,real_val
+Energy 402 kcal,nutrition,0.642,0.041,0.53,0.083,real_val
+"colza, sucre non raffiné,",ingredient_body,0.419,0.039,0.822,0.066,real_val
+Sodium 350.0mg,nutrition,0.227,0.025,0.473,0.287,real_val
+Energy 456 kcal,nutrition,0.578,0.025,0.453,0.328,real_val
+Carbohydrates 73g,nutrition,0.42,0.027,0.514,0.329,real_val
+"emulsifier: sunflower lecithin,",ingredient_body,0.71,0.038,0.62,0.046,real_val
+"powder, flavour enhancers",ingredient_body,0.466,0.042,0.862,0.032,real_val
+Vegetarian,marketing_claim,0.072,0.038,0.505,0.143,real_val
+No colorings,marketing_claim,0.176,0.051,0.355,0.065,real_val
+Saturated Fat 3.2g,nutrition,0.427,0.03,0.451,0.083,real_val
+Végétale Non-Hydrogénée,ingredient_body,0.765,0.027,0.56,0.035,real_val
+Carbohydrates 70g,nutrition,0.623,0.025,0.332,0.196,real_val
+"BLE 21,9%, sucre non raffiné,",ingredient_body,0.401,0.039,0.724,0.047,real_val
+No preservatives,marketing_claim,0.15,0.066,0.38,0.146,real_val
+"miel, cranberries",ingredient_body,0.636,0.032,0.49,0.09,real_val
+Saturated Fat 1.3g,nutrition,0.785,0.025,0.625,0.482,real_val
+Protein 13g,nutrition,0.723,0.038,0.413,0.304,real_val
+"almonds 4, 2%, hazelnuts 4%,",ingredient_body,0.424,0.045,0.771,0.06,real_val
+"beurre de cacao, émulsifiant",ingredient_body,0.578,0.03,0.461,0.056,real_val
+Made with:,ingredient_header,0.231,0.035,0.452,0.124,real_val
+"eggs, natural flavour, salt, baking powders",ingredient_body,0.259,0.026,0.736,0.131,real_val
+"Made with: Cereal flours (53%) (WHEAT,",ingredient_header,0.444,0.04,0.321,0.128,real_val
+Energy 517.925430210325 kcal,nutrition,0.669,0.032,0.456,0.331,real_val
+éclats de noix de coco,ingredient_body,0.374,0.029,0.644,0.076,real_val
+"26,1%, son de blé 20%, huile de",ingredient_body,0.346,0.027,0.572,0.134,real_val
+"Ingredients Farine de blé 57,7%, sucre",ingredient_header,0.415,0.042,0.367,0.13,real_val
+Total Sugars 3.8g,nutrition,0.649,0.026,0.41,0.421,real_val
+"Flocons d'avoine* 31%, farine de blé*,",ingredient_body,0.505,0.033,0.891,0.078,real_val
+Total Sugars 2.7g,nutrition,0.305,0.044,0.615,0.165,real_val
+Sodium 0.0mg,nutrition,0.257,0.036,0.615,0.134,real_val
+Sodium 20.0mg,nutrition,0.405,0.037,0.374,0.375,real_val
+"wheat flour 53,7%, rapeseed",ingredient_body,0.7,0.026,0.454,0.125,real_val
+"germe de blé 5,1%, amidon",ingredient_body,0.361,0.03,0.878,0.065,real_val
+Saturated Fat 1.5g,nutrition,0.636,0.033,0.576,0.23,real_val
+Energy 463 kcal,nutrition,0.663,0.044,0.586,0.399,real_val
+Carbohydrates 52g,nutrition,0.605,0.038,0.303,0.359,real_val
+"en poudre, ail en poudre, sel, acidifiant",ingredient_body,0.525,0.047,0.828,0.118,real_val
+INGREDIENTS:,ingredient_header,0.181,0.063,0.224,0.035,real_val
+"(milk), salt, buttermilk powder (milk),",ingredient_body,0.578,0.039,0.467,0.101,real_val
+"whole milk powder, coating agent: gum",ingredient_body,0.678,0.037,0.713,0.092,real_val
+"sucre non raffiné,",ingredient_body,0.747,0.027,0.905,0.05,real_val
+"glucose syrup, sunflower oil, sugar, toasted",ingredient_body,0.7,0.028,0.526,0.118,real_val
+Total Sugars 30g,nutrition,0.434,0.029,0.422,0.184,real_val
+"seasoning (onion powder, wheat",ingredient_body,0.324,0.032,0.713,0.114,real_val
+"de cacao, émulsifiant",ingredient_body,0.408,0.038,0.884,0.093,real_val
+"Wheat Flour (15%), Wholemeal Rye Flour,",ingredient_body,0.271,0.034,0.628,0.088,real_val
+powder (5.3%) (made exclusively with,ingredient_body,0.249,0.046,0.499,0.08,real_val
+Carbohydrates 45g,nutrition,0.773,0.043,0.284,0.33,real_val
+Energy 511 kcal,nutrition,0.718,0.027,0.58,0.056,real_val
+À conserver dans un endroit,directions_noise,0.661,0.036,0.657,0.04,real_val
+"Lait, Blé (Gluten), Soja.",ingredient_body,0.74,0.033,0.836,0.066,real_val
+"green pepper, potassium",ingredient_body,0.76,0.032,0.49,0.06,real_val
+"cream powder ( milk ), dextrose, flavourings,",ingredient_body,0.509,0.026,0.617,0.08,real_val
+Ingredients: Céréales complètes (59%) (flocons,ingredient_header,0.515,0.063,0.241,0.056,real_val
+"enhancers {monosodium glutamate, disodium",ingredient_body,0.755,0.03,0.542,0.132,real_val
+"Ingredients Flocons d'avoine 34,4%, farine",ingredient_header,0.385,0.053,0.436,0.062,real_val
+"Made with: whole oats 32%, whole wheat 18%,",ingredient_header,0.352,0.054,0.334,0.033,real_val
+Protein 26g,nutrition,0.354,0.039,0.494,0.265,real_val
+Energy 384 kcal,nutrition,0.325,0.027,0.314,0.471,real_val
+"butter², emulsifier: lecithins",ingredient_body,0.411,0.03,0.755,0.065,real_val
+Saturated Fat 5.6g,nutrition,0.548,0.037,0.592,0.253,real_val
+Vegetarian,marketing_claim,0.415,0.051,0.424,0.095,real_val
+"de blé, raisins secs 2,8%, fibres de blé,",ingredient_body,0.686,0.038,0.48,0.104,real_val
+Energy 457 kcal,nutrition,0.26,0.044,0.503,0.38,real_val
+No colorings,marketing_claim,0.356,0.035,0.766,0.211,real_val
+"de blé, Amandes entières*, Cassis",ingredient_body,0.606,0.034,0.796,0.136,real_val
+"(whole wheat flour 20,3%, oatmeal 10,8%,",ingredient_body,0.646,0.04,0.532,0.052,real_val
+"flour*, salt), stabilizer: acacia gum*,",ingredient_body,0.58,0.028,0.749,0.074,real_val
+"(monosodium glutamate,",ingredient_body,0.351,0.026,0.437,0.096,real_val
+Total Sugars 10g,nutrition,0.501,0.037,0.663,0.486,real_val
+No artificial colours or flavours,marketing_claim,0.141,0.041,0.33,0.133,real_val
+Protein 8.1g,nutrition,0.757,0.044,0.71,0.332,real_val
+Ingredients,ingredient_header,0.268,0.049,0.254,0.134,real_val
+"5,5%, fibre de blé, émulsifiant :",ingredient_body,0.241,0.046,0.689,0.109,real_val
+"pâte de figues 5,1%, arôme",ingredient_body,0.421,0.044,0.85,0.137,real_val
+Protein 10g,nutrition,0.773,0.043,0.353,0.288,real_val
+Total Fat 5.1g,nutrition,0.379,0.027,0.683,0.19,real_val
+Total Fat 28.3g,nutrition,0.505,0.034,0.524,0.444,real_val
+"non raffiné, huile de",ingredient_body,0.697,0.026,0.632,0.06,real_val
+Sodium 144.0mg,nutrition,0.284,0.042,0.358,0.25,real_val
+"grillés), fruits secs (30%)",ingredient_body,0.548,0.035,0.812,0.119,real_val
+"raffiné, huile de colza,",ingredient_body,0.557,0.044,0.536,0.115,real_val
+"(citric acid, malic acid),",ingredient_body,0.333,0.041,0.919,0.119,real_val
+"Made with: flour of lentil (38%),",ingredient_header,0.439,0.033,0.469,0.074,real_val
+"dextrose, arôme naturel,",ingredient_body,0.403,0.04,0.823,0.118,real_val
+"flakes d' oats is 8,5%,",ingredient_body,0.68,0.047,0.673,0.084,real_val
+Energy 450 kcal,nutrition,0.359,0.041,0.441,0.515,real_val
+Total Sugars 15g,nutrition,0.389,0.039,0.524,0.138,real_val
+"dehydrated potatoes, vegetable oils",ingredient_body,0.487,0.039,0.678,0.066,real_val
+"Sugar - Vegetable Fats (Palm, Palm",ingredient_body,0.483,0.033,0.688,0.121,real_val
