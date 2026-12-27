@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import collections
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -40,6 +41,77 @@ from train_line_classifier import (  # noqa: E402
 
 INGREDIENT_IDS = {LABEL_TO_ID["ingredient_header"], LABEL_TO_ID["ingredient_body"]}
 ALLERGEN_ID = LABEL_TO_ID["allergen_notice"]
+
+# Exact mirrors of TfliteLineClassifierService guardrails in Dart.
+HARD_NOISE_GUARD = re.compile(
+    r"\b(?:fssai|jssal|jssa1|mrp\b|batch\s*(?:no|number)|lot\s*(?:no|number)|"
+    r"best\s+before|expiry|exp\.?\s*date|customer\s+care|www\.|https?://)\b",
+    re.IGNORECASE,
+)
+HARD_ALLERGEN_GUARD = re.compile(
+    r"^(?:allergen\s+(?:info(?:rmation)?|advice|warning|statement)|allergy\s+warning|may\s+contain\b)",
+    re.IGNORECASE,
+)
+HARD_NEGATION_CLAIM_GUARD = re.compile(
+    r"\b(?:no\s+added\s+sugars?|sugar[\s\-]?free|paraben[\s\-]?free|sulfate[\s\-]?free|"
+    r"sulphate[\s\-]?free|gluten[\s\-]?free|dairy[\s\-]?free|"
+    r"free\s+from\s+(?:sls|sles|parabens?|sulfates?|sulphates?))\b",
+    re.IGNORECASE,
+)
+
+
+def smooth_sequence(
+    rows: list[dict],
+    probs: np.ndarray,
+    min_confidence: float = 0.55,
+) -> np.ndarray:
+    """Mirror `TfliteLineClassifierService.smoothSequence` grouped per sample_id."""
+    by_sample: dict[str, list[int]] = collections.defaultdict(list)
+    for idx, row in enumerate(rows):
+        by_sample[row["sample_id"]].append(idx)
+
+    out_preds = np.argmax(probs, axis=1).copy()
+    hdr_id = LABEL_TO_ID["ingredient_header"]
+    body_id = LABEL_TO_ID["ingredient_body"]
+    mkt_id = LABEL_TO_ID["marketing_claim"]
+    nutr_id = LABEL_TO_ID["nutrition"]
+    noise_id = LABEL_TO_ID["directions_noise"]
+
+    for idxs in by_sample.values():
+        labels: list[int] = []
+        confs: list[float] = []
+        for i in idxs:
+            text = rows[i]["text"].strip()
+            pred = int(np.argmax(probs[i]))
+            conf = float(probs[i][pred])
+            if HARD_ALLERGEN_GUARD.search(text):
+                pred, conf = ALLERGEN_ID, 0.99
+            elif HARD_NOISE_GUARD.search(text):
+                pred, conf = noise_id, 0.99
+            elif HARD_NEGATION_CLAIM_GUARD.search(text) and "," not in text:
+                pred, conf = mkt_id, 0.95
+            labels.append(pred)
+            confs.append(conf)
+
+        smoothed = list(labels)
+        m = len(idxs)
+        for pos in range(m):
+            cur, conf = labels[pos], confs[pos]
+            prev_is_ing = pos > 0 and labels[pos - 1] in INGREDIENT_IDS
+            next_is_ing = pos + 1 < m and labels[pos + 1] in INGREDIENT_IDS
+            prev_strong = prev_is_ing and confs[pos - 1] >= min_confidence
+            next_strong = next_is_ing and confs[pos + 1] >= min_confidence
+            if cur in (mkt_id, nutr_id, noise_id):
+                if conf < min_confidence and prev_strong and next_strong:
+                    smoothed[pos] = body_id
+            elif cur in (hdr_id, body_id) and conf < min_confidence:
+                if not prev_is_ing and not next_is_ing:
+                    smoothed[pos] = noise_id
+
+        for pos, i in enumerate(idxs):
+            out_preds[i] = smoothed[pos]
+
+    return out_preds
 
 
 def load_eval_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[dict]]:
@@ -180,11 +252,13 @@ def main() -> int:
         return np.array(preds, dtype=np.float32)
 
     probs = predict_batch(x_eval)
-    y_pred = np.argmax(probs, axis=1)
+    y_pred_raw = np.argmax(probs, axis=1)
+    y_pred_smoothed = smooth_sequence(rows, probs)
 
-    print_metrics(f"Eval: {args.csv.name}", y_eval, y_pred)
-    print_confusion_matrix(y_eval, y_pred)
-    print_region_summary(rows, y_eval, y_pred)
+    print_metrics(f"RAW Model: {args.csv.name}", y_eval, y_pred_raw)
+    print_metrics(f"SMOOTHED (Production Pipeline): {args.csv.name}", y_eval, y_pred_smoothed)
+    print_confusion_matrix(y_eval, y_pred_smoothed)
+    print_region_summary(rows, y_eval, y_pred_smoothed)
     run_bbox_ablation(x_eval, y_eval, predict_batch)
     return 0
 

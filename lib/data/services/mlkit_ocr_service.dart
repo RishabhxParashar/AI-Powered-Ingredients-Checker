@@ -57,6 +57,10 @@ class MlKitOcrService implements LocalOcrService {
   final LineClassifierService _lineClassifier;
   bool _isDisposed = false;
 
+  /// Most recent debug OCR line dump formatted for `ml_training/eval_real_ocr.py`.
+  /// Always `null` in release builds.
+  String? lastDebugOcrCsv;
+
   @override
   Future<String> extractIngredientsText(String imagePath) async {
     if (_isDisposed) {
@@ -145,8 +149,14 @@ class MlKitOcrService implements LocalOcrService {
       }
 
       final orderedLines = _sortPositionedLines(lines);
+      if (kDebugMode) {
+        final sampleId = path.split(RegExp(r'[/\\]')).last;
+        final csvDump = formatOcrLinesCsv(sampleId, orderedLines);
+        lastDebugOcrCsv = csvDump;
+        debugPrint('PURECHECK_OCR_CSV_BEGIN\n$csvDump' 'PURECHECK_OCR_CSV_END');
+      }
       final mlRegion = await _extractRegionWithLineClassifier(orderedLines);
-      final region = mlRegion ?? extractIngredientRegion(lines);
+      final region = mlRegion ?? extractIngredientRegion(orderedLines);
       final text = region.lines.isNotEmpty
           ? region.lines.join('\n').trim()
           : orderedLines.map((l) => l.text).join('\n').trim();

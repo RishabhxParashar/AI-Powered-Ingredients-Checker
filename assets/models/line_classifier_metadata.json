@@ -68,6 +68,10 @@
   "real_val_metrics": {
     "accuracy": 0.9942,
     "macro_f1": 0.9926,
+    "classes_covered": 5,
+    "missing_classes": [
+      "allergen_notice"
+    ],
     "per_class": {
       "ingredient_header": {
         "precision": 0.9787,
@@ -101,6 +105,12 @@
       }
     }
   },
+  "bbox_ablation": {
+    "neutral_bbox_accuracy": 0.9942,
+    "zeroed_bbox_accuracy": 0.9788,
+    "adversarial_bbox_accuracy": 0.9788
+  },
+  "validation_caveat": "ocr_lines_val_real.csv uses Open Food/Beauty Facts text with synthetic bounding boxes and templated headers, and has 0 allergen_notice samples. Use ml_training/eval_real_ocr.py on labeled real OCR dumps for true end-to-end accuracy.",
   "golden_samples": [
     {
       "text": "Ingredients: Wheat Flour, Sugar,",

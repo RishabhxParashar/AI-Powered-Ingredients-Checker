@@ -49,6 +49,7 @@ app.*.map.json
 
 # Python ML training environment & caches
 ml_training/.venv/
+ml_training/real_images/
 **/__pycache__/
 .pytest_cache/
 
