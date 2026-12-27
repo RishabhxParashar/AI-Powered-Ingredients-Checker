@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -59,6 +61,12 @@ class _InMemoryHistoryRepo implements LocalHistoryRepository {
 }
 
 void main() {
+  setUpAll(() {
+    IngredientSeedData.loadFromJsonString(
+      File(IngredientSeedData.assetPath).readAsStringSync(),
+    );
+  });
+
   final sampleFood = ScanAnalysisResult(
     id: 1,
     productName: 'Oat Granola',

@@ -106,8 +106,11 @@ class IngredientRecord {
   /// Provenance tag distinguishing curated seed records from unverified guesses.
   final IngredientSource source;
 
+  /// Split on commas while preserving chemical locants like `1,2-propanediol`.
+  static final RegExp _aliasSeparator = RegExp(r'(?<!\d),(?!\d)|,\s+');
+
   List<String> get aliasList => aliases
-      .split(',')
+      .split(_aliasSeparator)
       .map((s) => s.trim())
       .where((s) => s.isNotEmpty)
       .toList(growable: false);

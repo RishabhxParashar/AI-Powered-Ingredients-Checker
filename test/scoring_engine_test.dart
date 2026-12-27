@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:purecheck/core/constants/category_catalog.dart';
@@ -85,6 +87,12 @@ class _FakeMlClassifier implements LocalClassifierService {
 }
 
 void main() {
+  setUpAll(() {
+    IngredientSeedData.loadFromJsonString(
+      File(IngredientSeedData.assetPath).readAsStringSync(),
+    );
+  });
+
   group('ScoringEngine', () {
     late _FakeLookupSource lookup;
     late _FakeHistoryRepository history;
@@ -375,12 +383,12 @@ void main() {
               'food_biscuits_bakery',
             ),
           ),
-          rawOcrText: 'JSSaL k Na: 1001S02004287, Cashew Nuts, Milk Solids',
-          extractedBlock: 'JSSaL k Na: 1001S02004287, Cashew Nuts, Milk Solids',
+          rawOcrText: 'JSSaL k Na: 1001S02004287, Roasted Brazil Nut, Organic Dairy Base',
+          extractedBlock: 'JSSaL k Na: 1001S02004287, Roasted Brazil Nut, Organic Dairy Base',
           ingredients: const [
             'JSSaL k Na: 1001S02004287',
-            'Cashew Nuts',
-            'Milk Solids',
+            'Roasted Brazil Nut',
+            'Organic Dairy Base',
           ],
           source: ScanSource.camera,
           foundIngredientHeader: false,
@@ -559,6 +567,15 @@ void main() {
         expect(item.adjustedImpact, 0.0);
       }
       expect(result.safetyScore, 76);
+    });
+
+    test('loads expanded JSON seed asset with preserved locant aliases', () {
+      expect(IngredientSeedData.all.length, greaterThanOrEqualTo(1000));
+      final pg = IngredientSeedData.all.firstWhere(
+        (r) => r.name == 'Propylene Glycol',
+      );
+      expect(pg.aliasList, contains('1,2-propanediol'));
+      expect(pg.aliasList, isNot(contains('1')));
     });
   });
 }

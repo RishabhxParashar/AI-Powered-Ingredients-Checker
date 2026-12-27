@@ -23,7 +23,7 @@ class DatabaseHelper
   static final DatabaseHelper instance = DatabaseHelper._();
 
   static const String _dbName = 'purecheck.db';
-  static const int _dbVersion = 5;
+  static const int _dbVersion = 6;
 
   static const String tableIngredients = 'ingredients';
   static const String tableScanHistory = 'scan_history';
@@ -113,6 +113,10 @@ class DatabaseHelper
     if (oldVersion < 5) {
       await _migrateToProvenanceSchema(db);
     }
+    if (oldVersion < 6) {
+      // Load the expanded JSON curated dictionary without overwriting existing rows.
+      await _seedIngredients(db);
+    }
   }
 
   Future<void> _migrateToProvenanceSchema(Database db) async {
@@ -126,7 +130,8 @@ class DatabaseHelper
 
     // Quarantine any rows previously auto-inserted outside curated seed data so
     // unverified guesses can never impersonate curated dictionary entries.
-    final seedKeys = IngredientSeedData.all
+    final seedRecords = await IngredientSeedData.load();
+    final seedKeys = seedRecords
         .map((r) => '${r.name.toLowerCase()}::${r.type.storageKey}')
         .toSet();
     final existing = await db.query(
@@ -227,8 +232,9 @@ class DatabaseHelper
     Database db, {
     bool replaceExisting = false,
   }) async {
+    final seedRecords = await IngredientSeedData.load();
     final batch = db.batch();
-    for (final record in IngredientSeedData.all) {
+    for (final record in seedRecords) {
       batch.insert(
         tableIngredients,
         record.toMap(),
