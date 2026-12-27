@@ -65,9 +65,12 @@ def inject_ocr_noise(text: str, rng: random.Random, prob: float = 0.35) -> str:
     if rng.random() > prob or len(text) < 5:
         return text
     out = text
-    noise_type = rng.choice(["sub", "drop_comma", "glyph", "case", "space"])
+    noise_type = rng.choice(["sub", "drop_comma", "glyph", "case", "space", "truncate"])
     if noise_type == "sub":
-        swaps = [("l", "1"), ("I", "l"), ("o", "0"), ("m", "rn"), ("in", "m"), ("Oil", "Ojl"), ("i", "l")]
+        swaps = [
+            ("l", "1"), ("I", "l"), ("o", "0"), ("m", "rn"), ("in", "m"),
+            ("Oil", "Ojl"), ("i", "l"), ("ic", ":"), ("ce", "k:"), ("ss", "s"),
+        ]
         src, dst = rng.choice(swaps)
         if src in out:
             out = out.replace(src, dst, 1)
@@ -80,51 +83,82 @@ def inject_ocr_noise(text: str, rng: random.Random, prob: float = 0.35) -> str:
         out = out.upper() if rng.random() < 0.65 else out.lower()
     elif noise_type == "space":
         out = out.replace(":", " :")
+    elif noise_type == "truncate" and len(out) > 12:
+        cut = rng.randint(2, min(6, len(out) - 8))
+        out = out[:-cut].rstrip(",; ")
     return out.strip()
 
 
+def make_garbled_ocr_noise(rng: random.Random) -> str:
+    """Generate out-of-distribution garbled OCR strings from curved/glossy headers."""
+    chunks = [
+        "Gluco", "Bisc", "Pack", "Brand", "Choc", "Crisp", "Fresh", "Snack",
+        "Cream", "Fruity", "Classic", "Gold", "Super", "Mini", "Prem", "Logo",
+    ]
+    noise_chars = ["'", "\\", "å", "é", "°", "~", "^", "§", "•", "*", "`", "1", "4", "0"]
+    parts = []
+    for _ in range(rng.randint(2, 4)):
+        token = rng.choice(chunks)
+        if rng.random() < 0.7:
+            pos = rng.randint(1, len(token) - 1)
+            token = token[:pos] + rng.choice(noise_chars) + token[pos + 1:]
+        if rng.random() < 0.5:
+            token += "".join(rng.choice(noise_chars) for _ in range(rng.randint(1, 3)))
+        parts.append(token)
+    return " ".join(parts)
+
+
 def make_layout(label: str, rng: random.Random) -> tuple[float, float, float, float]:
-    """Generate realistic normalized bounding-box geometry per line class."""
+    """Generate broadly overlapping bounding-box geometry so the model relies
+    primarily on text rather than memorizing narrow synthetic box coordinates."""
+    # 50% of the time sample tight-cropped / arbitrary panel geometry across all classes.
+    if rng.random() < 0.50:
+        return (
+            round(rng.uniform(0.03, 0.96), 3),
+            round(rng.uniform(0.025, 0.20), 3),
+            round(rng.uniform(0.20, 1.00), 3),
+            round(rng.uniform(0.00, 0.45), 3),
+        )
     if label == "ingredient_header":
         return (
-            round(rng.uniform(0.18, 0.55), 3),
-            round(rng.uniform(0.032, 0.068), 3),
-            round(rng.uniform(0.22, 0.52), 3),
-            round(rng.uniform(0.03, 0.14), 3),
+            round(rng.uniform(0.04, 0.55), 3),
+            round(rng.uniform(0.030, 0.140), 3),
+            round(rng.uniform(0.22, 0.96), 3),
+            round(rng.uniform(0.00, 0.16), 3),
         )
     if label == "ingredient_body":
         return (
-            round(rng.uniform(0.24, 0.78), 3),
-            round(rng.uniform(0.024, 0.048), 3),
-            round(rng.uniform(0.42, 0.92), 3),
-            round(rng.uniform(0.03, 0.14), 3),
+            round(rng.uniform(0.08, 0.94), 3),
+            round(rng.uniform(0.024, 0.140), 3),
+            round(rng.uniform(0.32, 0.99), 3),
+            round(rng.uniform(0.00, 0.22), 3),
         )
     if label == "allergen_notice":
         return (
-            round(rng.uniform(0.55, 0.88), 3),
-            round(rng.uniform(0.026, 0.048), 3),
-            round(rng.uniform(0.40, 0.88), 3),
-            round(rng.uniform(0.03, 0.14), 3),
+            round(rng.uniform(0.45, 0.92), 3),
+            round(rng.uniform(0.026, 0.090), 3),
+            round(rng.uniform(0.35, 0.95), 3),
+            round(rng.uniform(0.00, 0.16), 3),
         )
     if label == "nutrition":
         return (
-            round(rng.uniform(0.18, 0.82), 3),
-            round(rng.uniform(0.024, 0.046), 3),
-            round(rng.uniform(0.28, 0.72), 3),
-            round(rng.uniform(0.04, 0.55), 3),
+            round(rng.uniform(0.12, 0.88), 3),
+            round(rng.uniform(0.024, 0.080), 3),
+            round(rng.uniform(0.28, 0.85), 3),
+            round(rng.uniform(0.02, 0.55), 3),
         )
     if label == "marketing_claim":
         return (
-            round(rng.uniform(0.06, 0.42), 3),
-            round(rng.uniform(0.032, 0.072), 3),
-            round(rng.uniform(0.28, 0.78), 3),
-            round(rng.uniform(0.05, 0.30), 3),
+            round(rng.uniform(0.05, 0.65), 3),
+            round(rng.uniform(0.032, 0.150), 3),
+            round(rng.uniform(0.28, 0.85), 3),
+            round(rng.uniform(0.00, 0.30), 3),
         )
     return (
-        round(rng.uniform(0.05, 0.95), 3),
-        round(rng.uniform(0.022, 0.050), 3),
-        round(rng.uniform(0.25, 0.86), 3),
-        round(rng.uniform(0.03, 0.25), 3),
+        round(rng.uniform(0.03, 0.96), 3),
+        round(rng.uniform(0.022, 0.160), 3),
+        round(rng.uniform(0.22, 0.96), 3),
+        round(rng.uniform(0.00, 0.35), 3),
     )
 
 
@@ -279,7 +313,31 @@ def generate_synthetic_rows(rng: random.Random) -> list[dict]:
         line = sep.join(formatted)
         if rng.random() < 0.35:
             line += rng.choice([",", "."])
-        add(line, "ingredient_body", 0.42)
+        add(line, "ingredient_body", 0.48)
+
+    # 2b. Functional ingredient-list clauses (common inside FDA/FSSAI lists;
+    #     must NOT be mistaken for front-of-pack marketing claims!)
+    body_clauses = [
+        "Added to preserve freshness.",
+        "To maintain freshness and quality.",
+        "Added as a preservative.",
+        "To retain moisture.",
+        "To prevent caking.",
+        "Added for color.",
+        "Added for flavor.",
+        "Contains less than 2% of:",
+        "Contains 2% or less of:",
+        "Vitamins and Minerals: Calcium",
+        "Emulsifier of vegetable origin",
+        "Raising agents (INS 503(ii), 500(ii))",
+        "Flour treatment agent",
+        "Contains added flavour (nature identical)",
+        "Mineral nutrients",
+        "As an antioxidant",
+        "For acidity regulation",
+    ]
+    for _ in range(180):
+        add(rng.choice(body_clauses), "ingredient_body", 0.35)
 
     # 3. allergen_notice
     allergen_items = [
@@ -441,6 +499,11 @@ def generate_synthetic_rows(rng: random.Random) -> list[dict]:
         "OTHER $223) 05.10.26",
         "See bottom of pack for date and batch code.",
         "All trademarks are registered.",
+        "Registered trademark of",
+        "Manufacturing unit address:",
+        "Mfg. unit address see pack",
+        "See first two characters of batch code for unit address",
+        "Proprietary Food",
         "Proprietary Food - Biscuit (5.2)",
         "Product image for illustration purpose only.",
     ]
@@ -456,7 +519,20 @@ def generate_synthetic_rows(rng: random.Random) -> list[dict]:
             y=rng.randint(24, 26),
             y2=rng.randint(26, 29),
         )
-        add(text, "directions_noise", 0.35)
+        add(text, "directions_noise", 0.40)
+
+    # 6b. Heavily garbled OCR junk lines (logos, curved foil, low-res banners)
+    for _ in range(180):
+        y, h, w, l = make_layout("directions_noise", rng)
+        rows.append({
+            "text": make_garbled_ocr_noise(rng),
+            "label": "directions_noise",
+            "y_center": y,
+            "height": h,
+            "width": w,
+            "left": l,
+            "source": "synthetic_garbled",
+        })
 
     return rows
 

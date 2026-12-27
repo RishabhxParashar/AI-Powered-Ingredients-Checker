@@ -266,8 +266,13 @@ def main() -> None:
     val_cut = max(1, int(len(indices) * 0.15))
     val_idx = indices[:val_cut]
     tr_idx = indices[val_cut:]
-    x_train, y_train = x_all[tr_idx], y_all[tr_idx]
+    x_train, y_train = x_all[tr_idx].copy(), y_all[tr_idx]
     x_int_val, y_int_val = x_all[val_idx], y_all[val_idx]
+
+    # Layout-feature dropout: replace bbox coordinates with neutral defaults on
+    # 35% of training examples so the model stays text-first on real crops/glare.
+    drop_mask = rng.random(len(x_train)) < 0.35
+    x_train[drop_mask, -4:] = np.array([0.5, 0.04, 0.6, 0.05], dtype=np.float32)
 
     # Balanced class weights so rare headers/allergens retain high recall
     counts = np.bincount(y_train, minlength=len(LABELS))
@@ -347,6 +352,14 @@ def main() -> None:
             np.argmax(real_probs, axis=1),
         )
         bbox_ablation = run_bbox_ablation(x_real_val, y_real_val, predict_batch)
+
+    winocr_csv = ROOT / "ml_training" / "real_ocr_eval_winocr.csv"
+    if winocr_csv.exists():
+        x_wo, y_wo, _ = load_csv(winocr_csv)
+        if len(y_wo) > 0:
+            wo_probs = predict_batch(x_wo)
+            print_metrics("Held-out Real Packaging OCR (WinOCR, zero training overlap)", y_wo, np.argmax(wo_probs, axis=1))
+            run_bbox_ablation(x_wo, y_wo, predict_batch)
 
     # Hard-negative probes
     probes = [

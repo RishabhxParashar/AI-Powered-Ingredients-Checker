@@ -20,70 +20,72 @@
   "bigram_weight": 1.2,
   "ngram_weight": 1.0,
   "hash_algorithm": "fnv1a_32_signed",
-  "train_samples": 3848,
-  "real_val_samples": 519,
+  "train_samples": 4154,
+  "real_val_samples": 520,
   "model_size_bytes": 138696,
   "internal_val_metrics": {
-    "accuracy": 0.9912,
-    "macro_f1": 0.9915,
+    "accuracy": 0.9959,
+    "macro_f1": 0.9961,
+    "classes_covered": 6,
+    "missing_classes": [],
     "per_class": {
       "ingredient_header": {
-        "precision": 1.0,
-        "recall": 0.988,
-        "f1": 0.9939,
-        "support": 83
+        "precision": 0.9859,
+        "recall": 1.0,
+        "f1": 0.9929,
+        "support": 70
       },
       "ingredient_body": {
-        "precision": 0.9898,
-        "recall": 0.9798,
-        "f1": 0.9848,
-        "support": 198
+        "precision": 1.0,
+        "recall": 0.9874,
+        "f1": 0.9937,
+        "support": 238
       },
       "allergen_notice": {
-        "precision": 0.9683,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9839,
-        "support": 61
+        "f1": 1.0,
+        "support": 59
       },
       "nutrition": {
-        "precision": 0.9925,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9962,
-        "support": 132
+        "f1": 1.0,
+        "support": 122
       },
       "marketing_claim": {
-        "precision": 1.0,
-        "recall": 0.9892,
-        "f1": 0.9946,
-        "support": 93
+        "precision": 0.9798,
+        "recall": 1.0,
+        "f1": 0.9898,
+        "support": 97
       },
       "directions_noise": {
-        "precision": 0.9911,
+        "precision": 1.0,
         "recall": 1.0,
-        "f1": 0.9955,
-        "support": 111
+        "f1": 1.0,
+        "support": 147
       }
     }
   },
   "real_val_metrics": {
     "accuracy": 0.9942,
-    "macro_f1": 0.9926,
+    "macro_f1": 0.9947,
     "classes_covered": 5,
     "missing_classes": [
       "allergen_notice"
     ],
     "per_class": {
       "ingredient_header": {
-        "precision": 0.9787,
-        "recall": 0.9583,
-        "f1": 0.9684,
+        "precision": 0.9796,
+        "recall": 1.0,
+        "f1": 0.9897,
         "support": 48
       },
       "ingredient_body": {
-        "precision": 0.9925,
-        "recall": 0.9962,
+        "precision": 1.0,
+        "recall": 0.9888,
         "f1": 0.9944,
-        "support": 266
+        "support": 269
       },
       "nutrition": {
         "precision": 1.0,
@@ -92,25 +94,25 @@
         "support": 144
       },
       "marketing_claim": {
-        "precision": 1.0,
+        "precision": 0.9792,
         "recall": 1.0,
-        "f1": 1.0,
+        "f1": 0.9895,
         "support": 47
       },
       "directions_noise": {
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "support": 14
+        "support": 12
       }
     }
   },
   "bbox_ablation": {
     "neutral_bbox_accuracy": 0.9942,
-    "zeroed_bbox_accuracy": 0.9788,
-    "adversarial_bbox_accuracy": 0.9788
+    "zeroed_bbox_accuracy": 0.9885,
+    "adversarial_bbox_accuracy": 0.9885
   },
-  "validation_caveat": "ocr_lines_val_real.csv uses Open Food/Beauty Facts text with synthetic bounding boxes and templated headers, and has 0 allergen_notice samples. Use ml_training/eval_real_ocr.py on labeled real OCR dumps for true end-to-end accuracy.",
+  "validation_caveat": "ocr_lines_val_real.csv uses Open Food/Beauty Facts text with synthetic bounding boxes and templated headers. Use ml_training/eval_real_ocr.py on labeled device ML Kit dumps for true end-to-end accuracy.",
   "golden_samples": [
     {
       "text": "Ingredients: Wheat Flour, Sugar,",

@@ -106,9 +106,35 @@ class TfliteLineClassifierService implements LineClassifierService {
   bool _isDisposed = false;
 
   static final RegExp _hardNoiseGuard = RegExp(
-    r'\b(?:fssai|jssal|jssa1|mrp\b|batch\s*(?:no|number)|lot\s*(?:no|number)|best\s+before|expiry|exp\.?\s*date|customer\s+care|www\.|https?://)\b',
+    r'\b(?:fssai|jssal|jssa1|mrp\b|batch\s*(?:no|number)|lot\s*(?:no|number)|best\s+before|expiry|exp\.?\s*date|customer\s+care|www\.|https?://|proprietary\s+food|registered\s+(?:mark|trademark)|manufactur(?:ing|ed)\s+(?:unit|by)|tacturing\s+unit)\b',
     caseSensitive: false,
   );
+  static final RegExp _hardBodyClauseGuard = RegExp(
+    r'\b(?:added\s+to\s+preserve\s+freshness|to\s+maintain\s+freshness|to\s+prevent\s+caking|to\s+retain\s+moisture|contains\s+(?:less\s+than\s+2%|2%\s+or\s+less)\s+of|emulsifier\s+of\s+vegetable\s+origin|flour\s+treatment\s+agent)\b',
+    caseSensitive: false,
+  );
+  static final RegExp _nutritionUnitGuard = RegExp(
+    r'\b\d+(?:\.\d+)?\s*(?:kcal|kj|mg|mcg|g)\b',
+    caseSensitive: false,
+  );
+  static final RegExp _garbledNoiseChars = RegExp(r'''[\\^~§`|]''');
+  static final RegExp _nonAsciiChar = RegExp(r'[^\x00-\x7F]');
+  static final RegExp _additiveCodeHint = RegExp(
+    r'\b(?:e|ins)\s*\d{3,4}[a-z]?\b',
+    caseSensitive: false,
+  );
+
+  /// Detects severely garbled OCR lines (foil glare, curved banner logos) that
+  /// have abnormal symbol/non-ASCII clutter and no real additive code.
+  static bool isGarbledOcrNoise(String text) {
+    final trimmed = text.trim();
+    if (trimmed.length < 6 || _additiveCodeHint.hasMatch(trimmed)) return false;
+    final weirdPunct = _garbledNoiseChars.allMatches(trimmed).length;
+    final nonAscii = _nonAsciiChar.allMatches(trimmed).length;
+    if (weirdPunct >= 1 && !trimmed.contains(',')) return true;
+    if (nonAscii >= 2 && !trimmed.contains(',')) return true;
+    return false;
+  }
   static final RegExp _hardAllergenGuard = RegExp(
     r'^(?:allergen\s+(?:info(?:rmation)?|advice|warning|statement)|allergy\s+warning|may\s+contain\b)',
     caseSensitive: false,
@@ -236,10 +262,16 @@ class TfliteLineClassifierService implements LineClassifierService {
           confidence: 0.99,
         );
       }
-      if (_hardNoiseGuard.hasMatch(text)) {
+      if (_hardNoiseGuard.hasMatch(text) || isGarbledOcrNoise(text)) {
         return const LineClassification(
           label: OcrLineClass.directionsNoise,
           confidence: 0.99,
+        );
+      }
+      if (_hardBodyClauseGuard.hasMatch(text)) {
+        return const LineClassification(
+          label: OcrLineClass.ingredientBody,
+          confidence: 0.96,
         );
       }
       if (_hardNegationClaimGuard.hasMatch(text) && !text.contains(',')) {
@@ -267,7 +299,15 @@ class TfliteLineClassifierService implements LineClassifierService {
       if (cur.label == OcrLineClass.marketingClaim ||
           cur.label == OcrLineClass.nutrition ||
           cur.label == OcrLineClass.directionsNoise) {
-        if (cur.confidence < minConfidence && prevStrongIng && nextStrongIng) {
+        final prevIsHeader = i > 0 &&
+            result[i - 1].label == OcrLineClass.ingredientHeader &&
+            result[i - 1].confidence >= minConfidence;
+        final isLowConfAfterHeader = prevIsHeader &&
+            cur.label == OcrLineClass.nutrition &&
+            cur.confidence < minConfidence &&
+            !_nutritionUnitGuard.hasMatch(texts[i]);
+        if (cur.confidence < minConfidence &&
+            ((prevStrongIng && nextStrongIng) || isLowConfAfterHeader)) {
           smoothed[i] = cur.copyWith(label: OcrLineClass.ingredientBody);
         }
         continue;

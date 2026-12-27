@@ -179,5 +179,50 @@ void main() {
         '"biscuit_01","Contains Milk",,0.8000,0.4000,0.5000,0.0000',
       );
     });
+
+    test('smoothSequence rejects garbled/legal noise and keeps ingredient functional clauses',
+        () {
+      final texts = [
+        "BrandLogo'X1sCårr4\\",
+        'Manufacturing unit address:',
+        'Ingredients: Oats,',
+        'Added to Preserve Freshness.',
+        'Rk:e Bran Salt (1',
+        'Energy 512 kcal',
+        'Whole Oats, INS 503',
+      ];
+      final raw = [
+        const LineClassification(label: OcrLineClass.ingredientBody, confidence: 0.94),
+        const LineClassification(label: OcrLineClass.ingredientBody, confidence: 0.87),
+        const LineClassification(label: OcrLineClass.ingredientHeader, confidence: 0.99),
+        const LineClassification(label: OcrLineClass.marketingClaim, confidence: 0.99),
+        const LineClassification(label: OcrLineClass.nutrition, confidence: 0.47),
+        const LineClassification(label: OcrLineClass.nutrition, confidence: 0.45),
+        const LineClassification(label: OcrLineClass.ingredientBody, confidence: 0.92),
+      ];
+
+      final smoothed = TfliteLineClassifierService.smoothSequence(
+        texts: texts,
+        raw: raw,
+      );
+
+      expect(smoothed[0].label, OcrLineClass.directionsNoise);
+      expect(smoothed[1].label, OcrLineClass.directionsNoise);
+      expect(smoothed[2].label, OcrLineClass.ingredientHeader);
+      expect(smoothed[3].label, OcrLineClass.ingredientBody);
+      // Wait: index 4 follows index 3 (body), not header -> check direct header follow below.
+      expect(smoothed[5].label, OcrLineClass.nutrition);
+      expect(smoothed[6].label, OcrLineClass.ingredientBody);
+
+      // Low-confidence nutrition hallucination right after header (no kcal/g/mg) -> recovered.
+      final headerFollow = TfliteLineClassifierService.smoothSequence(
+        texts: const ['INGREDIENTS: Potato.', 'Rk:e Bran Salt (1'],
+        raw: const [
+          LineClassification(label: OcrLineClass.ingredientHeader, confidence: 0.99),
+          LineClassification(label: OcrLineClass.nutrition, confidence: 0.47),
+        ],
+      );
+      expect(headerFollow[1].label, OcrLineClass.ingredientBody);
+    });
   });
 }

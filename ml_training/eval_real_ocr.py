@@ -45,9 +45,35 @@ ALLERGEN_ID = LABEL_TO_ID["allergen_notice"]
 # Exact mirrors of TfliteLineClassifierService guardrails in Dart.
 HARD_NOISE_GUARD = re.compile(
     r"\b(?:fssai|jssal|jssa1|mrp\b|batch\s*(?:no|number)|lot\s*(?:no|number)|"
-    r"best\s+before|expiry|exp\.?\s*date|customer\s+care|www\.|https?://)\b",
+    r"best\s+before|expiry|exp\.?\s*date|customer\s+care|www\.|https?://|"
+    r"proprietary\s+food|registered\s+(?:mark|trademark)|"
+    r"manufactur(?:ing|ed)\s+(?:unit|by)|tacturing\s+unit)\b",
     re.IGNORECASE,
 )
+HARD_BODY_CLAUSE_GUARD = re.compile(
+    r"\b(?:added\s+to\s+preserve\s+freshness|to\s+maintain\s+freshness|"
+    r"to\s+prevent\s+caking|to\s+retain\s+moisture|"
+    r"contains\s+(?:less\s+than\s+2%|2%\s+or\s+less)\s+of|"
+    r"emulsifier\s+of\s+vegetable\s+origin|flour\s+treatment\s+agent)\b",
+    re.IGNORECASE,
+)
+NUTRITION_UNIT_GUARD = re.compile(r"\b\d+(?:\.\d+)?\s*(?:kcal|kj|mg|mcg|g)\b", re.IGNORECASE)
+GARBLED_NOISE_CHARS = re.compile(r"[\\^~§`|]")
+NON_ASCII_CHAR = re.compile(r"[^\x00-\x7F]")
+ADDITIVE_CODE_HINT = re.compile(r"\b(?:e|ins)\s*\d{3,4}[a-z]?\b", re.IGNORECASE)
+
+
+def is_garbled_ocr_noise(text: str) -> bool:
+    trimmed = text.strip()
+    if len(trimmed) < 6 or ADDITIVE_CODE_HINT.search(trimmed):
+        return False
+    weird = len(GARBLED_NOISE_CHARS.findall(trimmed))
+    non_ascii = len(NON_ASCII_CHAR.findall(trimmed))
+    if weird >= 1 and "," not in trimmed:
+        return True
+    if non_ascii >= 2 and "," not in trimmed:
+        return True
+    return False
 HARD_ALLERGEN_GUARD = re.compile(
     r"^(?:allergen\s+(?:info(?:rmation)?|advice|warning|statement)|allergy\s+warning|may\s+contain\b)",
     re.IGNORECASE,
@@ -86,8 +112,10 @@ def smooth_sequence(
             conf = float(probs[i][pred])
             if HARD_ALLERGEN_GUARD.search(text):
                 pred, conf = ALLERGEN_ID, 0.99
-            elif HARD_NOISE_GUARD.search(text):
+            elif HARD_NOISE_GUARD.search(text) or is_garbled_ocr_noise(text):
                 pred, conf = noise_id, 0.99
+            elif HARD_BODY_CLAUSE_GUARD.search(text):
+                pred, conf = body_id, 0.96
             elif HARD_NEGATION_CLAIM_GUARD.search(text) and "," not in text:
                 pred, conf = mkt_id, 0.95
             labels.append(pred)
@@ -102,7 +130,14 @@ def smooth_sequence(
             prev_strong = prev_is_ing and confs[pos - 1] >= min_confidence
             next_strong = next_is_ing and confs[pos + 1] >= min_confidence
             if cur in (mkt_id, nutr_id, noise_id):
-                if conf < min_confidence and prev_strong and next_strong:
+                prev_is_header = pos > 0 and labels[pos - 1] == hdr_id and confs[pos - 1] >= min_confidence
+                low_conf_after_header = (
+                    prev_is_header
+                    and cur == nutr_id
+                    and conf < min_confidence
+                    and not NUTRITION_UNIT_GUARD.search(rows[idxs[pos]]["text"])
+                )
+                if conf < min_confidence and ((prev_strong and next_strong) or low_conf_after_header):
                     smoothed[pos] = body_id
             elif cur in (hdr_id, body_id) and conf < min_confidence:
                 if not prev_is_ing and not next_is_ing:
