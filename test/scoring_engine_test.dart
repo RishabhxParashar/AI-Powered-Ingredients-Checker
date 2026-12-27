@@ -13,15 +13,21 @@ import 'package:purecheck/data/services/pipeline_interfaces.dart';
 import 'package:purecheck/data/services/scoring_engine.dart';
 
 class _FakeLookupSource implements IngredientLookupSource {
+  _FakeLookupSource([this.extraRecords = const []]);
+
+  final List<IngredientRecord> extraRecords;
+
   @override
   Future<List<IngredientRecord>> getIngredientsByType(ProductMode type) async {
-    return IngredientSeedData.all
-        .where((item) => item.type == type)
-        .toList(growable: false);
+    return [
+      ...IngredientSeedData.all,
+      ...extraRecords,
+    ].where((item) => item.type == type).toList(growable: false);
   }
 
   @override
-  Future<int> getIngredientCount() async => IngredientSeedData.all.length;
+  Future<int> getIngredientCount() async =>
+      IngredientSeedData.all.length + extraRecords.length;
 }
 
 class _FakeHistoryRepository implements LocalHistoryRepository {
@@ -499,6 +505,60 @@ void main() {
       // Must match Dextrose (via "glucose syrup") rather than collapsing both to Added Sugar.
       final names = result.allIngredients.map((i) => i.displayName).toList();
       expect(names, ['Dextrose', 'Added Sugar']);
+    });
+
+    test('never scores unverified learned records as exact dictionary matches',
+        () async {
+      final poisonedLookup = _FakeLookupSource(const [
+        IngredientRecord(
+          name: 'Unverified Gum X',
+          aliases: 'unverified gum x',
+          type: ProductMode.food,
+          rating: IngredientRating.bad,
+          scoreImpact: -10,
+          shortReason: 'Auto-guessed',
+          concerns: '',
+          source: IngredientSource.heuristic,
+        ),
+        IngredientRecord(
+          name: 'Legacy Guess Y',
+          aliases: 'legacy guess y',
+          type: ProductMode.food,
+          rating: IngredientRating.bad,
+          scoreImpact: -10,
+          shortReason: 'Legacy unverified',
+          concerns: '',
+          source: IngredientSource.legacyUnverified,
+        ),
+      ]);
+      final guardedEngine = ScoringEngine(
+        lookupSource: poisonedLookup,
+        historyRepository: history,
+      );
+
+      final result = await guardedEngine.analyze(
+        ParsedScanPayload(
+          request: ScanRequest(
+            mode: ProductMode.food,
+            category: CategoryCatalog.findByIdOrDefault(
+              ProductMode.food,
+              'food_snacks_chips',
+            ),
+          ),
+          rawOcrText: 'Unverified Gum X, Legacy Guess Y',
+          extractedBlock: 'Unverified Gum X, Legacy Guess Y',
+          ingredients: const ['Unverified Gum X', 'Legacy Guess Y'],
+          source: ScanSource.camera,
+          foundIngredientHeader: true,
+        ),
+      );
+
+      for (final item in result.allIngredients) {
+        expect(item.rating, IngredientRating.unknown);
+        expect(item.matchSource, MatchSource.fallbackUnknown);
+        expect(item.adjustedImpact, 0.0);
+      }
+      expect(result.safetyScore, 76);
     });
   });
 }

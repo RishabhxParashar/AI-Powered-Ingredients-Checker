@@ -7,6 +7,7 @@ import '../models/accuracy_flag.dart';
 import '../models/ingredient_record.dart';
 import '../models/product_mode.dart';
 import '../models/scan_analysis_result.dart';
+import '../services/ingredient_vectorizer.dart';
 import '../services/pipeline_interfaces.dart';
 import 'ingredient_seed_data.dart';
 
@@ -22,7 +23,7 @@ class DatabaseHelper
   static final DatabaseHelper instance = DatabaseHelper._();
 
   static const String _dbName = 'purecheck.db';
-  static const int _dbVersion = 4;
+  static const int _dbVersion = 5;
 
   static const String tableIngredients = 'ingredients';
   static const String tableScanHistory = 'scan_history';
@@ -63,7 +64,8 @@ class DatabaseHelper
         rating TEXT NOT NULL,
         score_impact REAL NOT NULL,
         short_reason TEXT NOT NULL,
-        concerns TEXT NOT NULL DEFAULT ''
+        concerns TEXT NOT NULL DEFAULT '',
+        source TEXT NOT NULL DEFAULT 'curated'
       )
     ''');
 
@@ -108,6 +110,57 @@ class DatabaseHelper
     if (oldVersion < 4) {
       await _createContinuousLearningTables(db);
     }
+    if (oldVersion < 5) {
+      await _migrateToProvenanceSchema(db);
+    }
+  }
+
+  Future<void> _migrateToProvenanceSchema(Database db) async {
+    try {
+      await db.execute(
+        "ALTER TABLE $tableIngredients ADD COLUMN source TEXT NOT NULL DEFAULT 'curated'",
+      );
+    } catch (_) {
+      // Column already exists.
+    }
+
+    // Quarantine any rows previously auto-inserted outside curated seed data so
+    // unverified guesses can never impersonate curated dictionary entries.
+    final seedKeys = IngredientSeedData.all
+        .map((r) => '${r.name.toLowerCase()}::${r.type.storageKey}')
+        .toSet();
+    final existing = await db.query(
+      tableIngredients,
+      columns: ['id', 'name', 'type'],
+    );
+    final batch = db.batch();
+    for (final row in existing) {
+      final key =
+          '${((row['name'] as String?) ?? '').toLowerCase()}::${(row['type'] as String?) ?? ''}';
+      if (!seedKeys.contains(key)) {
+        batch.update(
+          tableIngredients,
+          {'source': IngredientSource.legacyUnverified.dbValue},
+          where: 'id = ?',
+          whereArgs: [row['id']],
+        );
+      }
+    }
+    await batch.commit(noResult: true);
+
+    for (final alterSql in [
+      'ALTER TABLE $tableLearnedQueue ADD COLUMN suggested_rating TEXT',
+      'ALTER TABLE $tableLearnedQueue ADD COLUMN suggested_impact REAL',
+      'ALTER TABLE $tableLearnedQueue ADD COLUMN suggested_reason TEXT',
+      'ALTER TABLE $tableLearnedQueue ADD COLUMN suggested_concerns TEXT',
+      'ALTER TABLE $tableLearnedQueue ADD COLUMN suggested_source TEXT',
+    ]) {
+      try {
+        await db.execute(alterSql);
+      } catch (_) {
+        // Column already exists.
+      }
+    }
   }
 
   Future<void> _createContinuousLearningTables(Database db) async {
@@ -120,6 +173,11 @@ class DatabaseHelper
         status TEXT NOT NULL DEFAULT 'queued',
         seen_count INTEGER NOT NULL DEFAULT 1,
         last_seen INTEGER NOT NULL,
+        suggested_rating TEXT,
+        suggested_impact REAL,
+        suggested_reason TEXT,
+        suggested_concerns TEXT,
+        suggested_source TEXT,
         UNIQUE(normalized_name, mode)
       )
     ''');
@@ -186,8 +244,8 @@ class DatabaseHelper
     final db = await database;
     final rows = await db.query(
       tableIngredients,
-      where: 'type = ?',
-      whereArgs: [type.storageKey],
+      where: 'type = ? AND source = ?',
+      whereArgs: [type.storageKey, IngredientSource.curated.dbValue],
     );
     return rows.map(IngredientRecord.fromMap).toList(growable: false);
   }
@@ -251,7 +309,10 @@ class DatabaseHelper
   Future<int> getIngredientCount() async {
     final db = await database;
     return Sqflite.firstIntValue(
-          await db.rawQuery('SELECT COUNT(*) FROM $tableIngredients'),
+          await db.rawQuery(
+            'SELECT COUNT(*) FROM $tableIngredients WHERE source = ?',
+            [IngredientSource.curated.dbValue],
+          ),
         ) ??
         0;
   }
@@ -306,7 +367,51 @@ class DatabaseHelper
   @override
   Future<bool> upsertLearnedIngredient(IngredientRecord record) async {
     final db = await database;
-    // Never overwrite curated seed records — only add genuinely new items.
+    // Never write unverified heuristic or ML guesses into the curated
+    // `ingredients` dictionary — isolate them in `learned_ingredients`.
+    if (!record.source.isCurated) {
+      final normalizedName = record.name.trim().toLowerCase();
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final existing = await db.query(
+        tableLearnedQueue,
+        columns: ['id'],
+        where: 'normalized_name = ? AND mode = ?',
+        whereArgs: [normalizedName, record.type.storageKey],
+        limit: 1,
+      );
+      final suggestedFields = <String, Object?>{
+        'raw_name': record.name,
+        'status': record.source.dbValue,
+        'last_seen': now,
+        'suggested_rating': record.rating.dbValue,
+        'suggested_impact': record.scoreImpact,
+        'suggested_reason': record.shortReason,
+        'suggested_concerns': record.concerns,
+        'suggested_source': record.source.dbValue,
+      };
+      if (existing.isEmpty) {
+        final insertedId = await db.insert(
+          tableLearnedQueue,
+          {
+            ...suggestedFields,
+            'normalized_name': normalizedName,
+            'mode': record.type.storageKey,
+            'seen_count': 0,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+        return insertedId > 0;
+      }
+      final updated = await db.update(
+        tableLearnedQueue,
+        suggestedFields,
+        where: 'id = ?',
+        whereArgs: [existing.first['id']],
+      );
+      return updated > 0;
+    }
+
+    // Curated records never overwrite existing seed entries silently.
     final insertedId = await db.insert(
       tableIngredients,
       record.toMap(),
@@ -364,7 +469,7 @@ class DatabaseHelper
     for (final row in rows) {
       final rawVec = (row['feature_vector'] as String?) ?? '{}';
       final decoded = jsonDecode(rawVec) as Map<String, dynamic>;
-      final vec = List<double>.filled(2048, 0.0);
+      final vec = List<double>.filled(const IngredientVectorizer().inputDim, 0.0);
       for (final entry in decoded.entries) {
         final idx = int.tryParse(entry.key);
         if (idx != null && idx >= 0 && idx < vec.length) {

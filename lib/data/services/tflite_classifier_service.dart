@@ -17,7 +17,7 @@ import 'pipeline_interfaces.dart';
 /// via `ml_training/train_and_export_tflite.py`.
 /// - Lazily initializes the interpreter on first unknown ingredient.
 /// - Returns a safe neutral/unknown fallback whenever top probability is below
-///   [confidenceThreshold] (`0.55`) or if native TFLite is unavailable (e.g.,
+///   [confidenceThreshold] (`0.70`) or if native TFLite is unavailable (e.g.,
 ///   headless VM tests).
 class TfliteClassifierService implements LocalClassifierService {
   TfliteClassifierService({

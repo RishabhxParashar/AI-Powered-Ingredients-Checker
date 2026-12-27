@@ -38,23 +38,9 @@ class OfflineHeuristicKnowledgeResolver
         : _resolveCosmeticPattern(cleaned, lower);
     if (matched != null) return matched;
 
-    // Fallback: promote high-confidence on-device classifier estimates so
-    // future scans match directly from SQLite.
-    if (modelHint != null &&
-        modelHint.isModelAvailable &&
-        modelHint.confidence >= 0.72 &&
-        modelHint.rating != IngredientRating.unknown) {
-      return IngredientRecord(
-        name: _titleCase(cleaned),
-        aliases: lower,
-        type: request.mode,
-        rating: modelHint.rating,
-        scoreImpact: modelHint.scoreImpact,
-        shortReason: _neutralReasonForRating(modelHint.rating, request.mode),
-        concerns: modelHint.concerns.join(', '),
-      );
-    }
-
+    // Never promote the on-device classifier's own predictions back into SQLite
+    // or adaptive memory — self-training on ~75% accurate guesses creates a
+    // confirmation-bias loop. Leave unknown items queued for curated review.
     return null;
   }
 
@@ -71,6 +57,7 @@ class OfflineHeuristicKnowledgeResolver
         scoreImpact: -10,
         shortReason: 'Synthetic additive or fat best limited in packaged foods.',
         concerns: 'additive',
+        source: IngredientSource.heuristic,
       );
     }
 
@@ -84,10 +71,11 @@ class OfflineHeuristicKnowledgeResolver
         scoreImpact: -5,
         shortReason: 'Processed food ingredient best consumed in moderation.',
         concerns: 'processed',
+        source: IngredientSource.heuristic,
       );
     }
 
-    if (RegExp(r'\b(oats?|millet|ragi|jowar|bajra|quinoa|whole\s*wheat|whole\s*grain|flax|chia|almond|walnut|cashew|pistachio|pecan|hazelnut|seed|lentil|chickpea|bean|turmeric|ginger|cinnamon|cardamom|olive\s*oil|avocado|spinach|berry|berries|cocoa|protein|fiber|vitamin|probiotic)\b')
+    if (RegExp(r'\b(oats?|millet|ragi|jowar|bajra|quinoa|whole\s*wheat|whole\s*grain|flax|chia|almond|walnut|cashew|pistachio|pecan|hazelnut|lentil|chickpea|turmeric|ginger|cinnamon|cardamom|olive\s*oil|avocado|spinach|berry|berries|cocoa|probiotic)\b')
         .hasMatch(lower)) {
       return IngredientRecord(
         name: title,
@@ -97,12 +85,14 @@ class OfflineHeuristicKnowledgeResolver
         scoreImpact: 5,
         shortReason: 'Wholesome nutrient-dense food ingredient.',
         concerns: _inferFoodAllergenConcerns(lower),
+        source: IngredientSource.heuristic,
       );
     }
 
-    if (RegExp(r'\b(extract|powder|oil|flour|starch|gum|lecithin|acid|citrate|carbonate|phosphate|milk|whey|butter|cream|cheese|yogurt|curd|spice|herb|salt|sugar|syrup)\b')
+    if (RegExp(r'\b(milk|whey|butter|cream|cheese|yogurt|curd|spice|herb|salt|sodium|sugar|syrup)\b')
         .hasMatch(lower)) {
-      final isSweetOrSalty = RegExp(r'\b(sugar|syrup|salt|sodium)\b').hasMatch(lower);
+      final isSweetOrSalty =
+          RegExp(r'\b(sugar|syrup|salt|sodium)\b').hasMatch(lower);
       return IngredientRecord(
         name: title,
         aliases: lower,
@@ -113,6 +103,7 @@ class OfflineHeuristicKnowledgeResolver
             ? 'Adds sweetness or sodium; best enjoyed in moderate amounts.'
             : 'Common culinary or natural food ingredient.',
         concerns: _inferFoodAllergenConcerns(lower),
+        source: IngredientSource.heuristic,
       );
     }
 
@@ -132,6 +123,7 @@ class OfflineHeuristicKnowledgeResolver
         scoreImpact: -11,
         shortReason: 'Harsh preservative or sensitizing cosmetic additive.',
         concerns: 'harsh_additive',
+        source: IngredientSource.heuristic,
       );
     }
 
@@ -145,10 +137,11 @@ class OfflineHeuristicKnowledgeResolver
         scoreImpact: -5,
         shortReason: 'May irritate or dry sensitive skin depending on concentration.',
         concerns: 'sensitizer',
+        source: IngredientSource.heuristic,
       );
     }
 
-    if (RegExp(r'\b(ceramide|peptide|niacinamide|hyaluron|panthenol|squalane|glycerin|allantoin|centella|cica|aloe|oat|shea|jojoba|tocopherol|vitamin\s*[a-e]|zinc\s*oxide|titanium\s*dioxide|butter|oil|extract|water|aqua|ferment)\b')
+    if (RegExp(r'\b(ceramide|peptide|niacinamide|hyaluron|panthenol|squalane|glycerin|allantoin|centella|cica|aloe|oat|shea\s*butter|jojoba\s*oil|tocopherol|vitamin\s*[a-e]|zinc\s*oxide|titanium\s*dioxide|water|aqua)\b')
         .hasMatch(lower)) {
       return IngredientRecord(
         name: title,
@@ -158,6 +151,7 @@ class OfflineHeuristicKnowledgeResolver
         scoreImpact: 5,
         shortReason: 'Gentle, hydrating, or barrier-supporting cosmetic ingredient.',
         concerns: 'gentle',
+        source: IngredientSource.heuristic,
       );
     }
 
@@ -184,21 +178,6 @@ class OfflineHeuristicKnowledgeResolver
       tags.add('soy');
     }
     return tags.join(', ');
-  }
-
-  String _neutralReasonForRating(IngredientRating rating, ProductMode mode) {
-    return switch (rating) {
-      IngredientRating.good => mode == ProductMode.food
-          ? 'Beneficial or gentle food ingredient.'
-          : 'Gentle, supportive cosmetic ingredient.',
-      IngredientRating.moderate => mode == ProductMode.food
-          ? 'Best consumed in moderate amounts.'
-          : 'May cause sensitivity for some skin types.',
-      IngredientRating.bad => mode == ProductMode.food
-          ? 'Additive best limited in regular diets.'
-          : 'Ingredient best avoided for sensitive skin.',
-      IngredientRating.unknown => '',
-    };
   }
 
   String _titleCase(String input) {
@@ -339,7 +318,7 @@ class ContinuousLearningService {
           rawName: candidate.rawName,
           normalizedName: candidate.normalizedName,
           mode: request.mode,
-          status: 'learned',
+          status: resolved.source.dbValue,
         );
 
         final vec = _vectorizer.vectorize(candidate.rawName, request.mode);
@@ -348,7 +327,7 @@ class ContinuousLearningService {
           mode: request.mode,
           rating: resolved.rating,
           scoreImpact: resolved.scoreImpact,
-          confidence: 0.85,
+          confidence: resolved.source.isCurated ? 0.85 : 0.68,
           featureVector: vec,
         );
 

@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
+
 import '../../core/widgets/semantic_badge.dart';
 import '../models/ingredient_record.dart';
 import '../models/parsed_scan_payload.dart';
@@ -76,10 +78,14 @@ class ScoringEngine {
     // or surfacing any UI to the user.
     if (_learningService != null && unseenCandidates.isNotEmpty) {
       unawaited(
-        _learningService.learnUnseenIngredients(
-          candidates: unseenCandidates,
-          request: request,
-        ),
+        _learningService
+            .learnUnseenIngredients(
+              candidates: unseenCandidates,
+              request: request,
+            )
+            .catchError(
+              (Object e) => debugPrint('PureCheck background learning error: $e'),
+            ),
       );
     }
 
@@ -420,6 +426,9 @@ class _DictionaryIndex {
     final terms = <(String, IngredientRecord)>[];
 
     for (final record in records) {
+      // Defensive guard: only curated dictionary records may score as exact
+      // or fuzzy dictionary matches.
+      if (!record.source.isCurated) continue;
       final canonical = ScoringEngine.normalizeForMatch(record.name);
       if (canonical.isNotEmpty) {
         exactMap.putIfAbsent(canonical, () => record);
