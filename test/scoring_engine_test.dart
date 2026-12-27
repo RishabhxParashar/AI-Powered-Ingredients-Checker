@@ -577,5 +577,72 @@ void main() {
       expect(pg.aliasList, contains('1,2-propanediol'));
       expect(pg.aliasList, isNot(contains('1')));
     });
+
+    test('findExact rejects negated, qualified, and greedy single-word false hits',
+        () async {
+      final falseHitCases = await engine.analyze(
+        ParsedScanPayload(
+          request: ScanRequest(
+            mode: ProductMode.food,
+            category: CategoryCatalog.findByIdOrDefault(
+              ProductMode.food,
+              'food_snacks_chips',
+            ),
+          ),
+          rawOcrText:
+              'Sugar Free Sweetener, Palm Oil Free, Sugar Alcohol, Skimmed Dairy Curd',
+          extractedBlock:
+              'Sugar Free Sweetener, Palm Oil Free, Sugar Alcohol, Skimmed Dairy Curd',
+          ingredients: const [
+            'Sugar Free Sweetener',
+            'Palm Oil Free',
+            'Sugar Alcohol',
+            'Skimmed Dairy Curd',
+          ],
+          source: ScanSource.camera,
+          foundIngredientHeader: true,
+        ),
+      );
+
+      for (final item in falseHitCases.allIngredients) {
+        expect(
+          item.matchSource,
+          isNot(MatchSource.exactDictionary),
+          reason: '${item.originalText} falsely hit ${item.displayName}',
+        );
+      }
+
+      // Legitimate benign-modifier, multi-word, and E-code phrases still match.
+      final validCases = await engine.analyze(
+        ParsedScanPayload(
+          request: ScanRequest(
+            mode: ProductMode.food,
+            category: CategoryCatalog.findByIdOrDefault(
+              ProductMode.food,
+              'food_snacks_chips',
+            ),
+          ),
+          rawOcrText: 'Iodised Salt, Edible Glucose Syrup, Emulsifier E471',
+          extractedBlock: 'Iodised Salt, Edible Glucose Syrup, Emulsifier E471',
+          ingredients: const [
+            'Iodised Salt',
+            'Edible Glucose Syrup',
+            'Emulsifier E471',
+          ],
+          source: ScanSource.camera,
+          foundIngredientHeader: true,
+        ),
+      );
+
+      expect(
+        validCases.allIngredients
+            .every((i) => i.matchSource == MatchSource.exactDictionary),
+        isTrue,
+      );
+      expect(
+        validCases.allIngredients.map((i) => i.displayName).toList(),
+        ['Sodium Chloride', 'Dextrose', 'Mono- and Diglycerides'],
+      );
+    });
   });
 }

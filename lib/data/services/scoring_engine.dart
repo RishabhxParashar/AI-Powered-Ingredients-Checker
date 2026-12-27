@@ -453,19 +453,73 @@ class _DictionaryIndex {
     return _DictionaryIndex(exactMap, terms);
   }
 
+  static const Set<String> _benignModifiers = {
+    'edible',
+    'iodised',
+    'iodized',
+    'organic',
+    'pure',
+    'purified',
+    'distilled',
+    'deionized',
+    'filtered',
+    'raw',
+    'unrefined',
+    'liquid',
+    'granulated',
+    'crystalline',
+    'extra',
+    'fresh',
+    'natural',
+    'added',
+    'grade',
+  };
+
+  static final RegExp _negationPhrase = RegExp(
+    r'\b(?:free|without|no\s+added|zero)\b',
+  );
+
+  static final RegExp _identityQualifier = RegExp(
+    r'\b(?:substitute|alternative|replacer|alcohol)\b',
+  );
+
+  static final RegExp _eCodeTerm = RegExp(r'^e\d+[a-z]?$');
+
   IngredientRecord? findExact(String normalized) {
     final direct = _exactMap[normalized];
     if (direct != null) return direct;
 
-    // Also try checking tokens inside parentheses, e.g.,
-    // "vegetable oil (palm oil, soybean oil)" -> checks "palm oil".
-    if (normalized.contains(' ')) {
-      for (final entry in _terms) {
-        if (entry.$1.length >= 4 &&
-            RegExp(r'\b' + RegExp.escape(entry.$1) + r'\b')
-                .hasMatch(normalized)) {
-          return entry.$2;
-        }
+    if (!normalized.contains(' ')) return null;
+
+    // Never match negated claims (e.g., "palm oil free", "no added sugar")
+    // or identity-changed phrases (e.g., "sugar alcohol", "salt substitute")
+    // against inner dictionary terms.
+    if (_negationPhrase.hasMatch(normalized) ||
+        _identityQualifier.hasMatch(normalized)) {
+      return null;
+    }
+
+    // Try stripping only neutral label modifiers (e.g., "iodised salt" -> "salt").
+    final words = normalized.split(' ').where((w) => w.isNotEmpty).toList();
+    final coreWords = words.where((w) => !_benignModifiers.contains(w)).toList();
+    if (coreWords.isNotEmpty && coreWords.length < words.length) {
+      final stripped = coreWords.join(' ');
+      final strippedHit = _exactMap[stripped];
+      if (strippedHit != null) return strippedHit;
+    }
+
+    // Fall back to whole-word phrase matching ONLY for:
+    //  - multi-word dictionary phrases (e.g., "glucose syrup", "palm oil"), or
+    //  - explicit additive E-codes (e.g., "e471").
+    // Rejects greedy single-word collisions like "skimmed dairy curd" -> "curd"
+    // or "oat milk drink" -> "milk".
+    final padded = ' $normalized ';
+    for (final entry in _terms) {
+      final term = entry.$1;
+      if (term.length < 4) continue;
+      if (!term.contains(' ') && !_eCodeTerm.hasMatch(term)) continue;
+      if (padded.contains(' $term ')) {
+        return entry.$2;
       }
     }
     return null;
