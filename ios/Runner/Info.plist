@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>PureCheck uses the camera to scan ingredient labels on food and cosmetic packaging offline.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>PureCheck reads photos you choose so it can analyze ingredient labels offline.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

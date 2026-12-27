@@ -82,10 +82,10 @@ class MainActivity : FlutterActivity() {
         BitmapFactory.decodeFile(path, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
-        // Downsample only genuinely huge photos (> 3200px) so RAM stays low.
+        // Downsample huge photos (> 2200px) so RAM stays low on budget devices.
         var sampleSize = 1
         val maxOrig = max(bounds.outWidth, bounds.outHeight)
-        while (maxOrig / sampleSize > 3200) {
+        while (maxOrig / sampleSize > 2200) {
             sampleSize *= 2
         }
 
@@ -207,7 +207,9 @@ class MainActivity : FlutterActivity() {
         val pixels = IntArray(total)
         input.getPixels(pixels, 0, w, 0, 0, w, h)
 
-        val luma = IntArray(total)
+        // Store 8-bit luma in a ByteArray (1 byte/px vs 4 bytes/px) and overwrite
+        // `pixels` in-place to cut transient heap usage sharply on large photos.
+        val luma = ByteArray(total)
         val hist = IntArray(256)
 
         for (i in 0 until total) {
@@ -216,7 +218,7 @@ class MainActivity : FlutterActivity() {
             val g = (c shr 8) and 0xFF
             val b = c and 0xFF
             val y = ((r * 77 + g * 150 + b * 29) shr 8).coerceIn(0, 255)
-            luma[i] = y
+            luma[i] = y.toByte()
             hist[y]++
         }
 
@@ -242,13 +244,13 @@ class MainActivity : FlutterActivity() {
         }
         val range = max(16, pHigh - pLow).toFloat()
 
-        val stretched = IntArray(total)
+        // Stretch contrast in-place inside `luma`.
         for (i in 0 until total) {
-            val norm = ((luma[i] - pLow) / range).coerceIn(0f, 1f)
-            stretched[i] = (norm * 255f).roundToInt().coerceIn(0, 255)
+            val v = luma[i].toInt() and 0xFF
+            val norm = ((v - pLow) / range).coerceIn(0f, 1f)
+            luma[i] = (norm * 255f).roundToInt().coerceIn(0, 255).toByte()
         }
 
-        val outPixels = IntArray(total)
         for (y in 0 until h) {
             val rowOffset = y * w
             val prevRow = max(0, y - 1) * w
@@ -259,28 +261,47 @@ class MainActivity : FlutterActivity() {
                 val nx = min(w - 1, x + 1)
 
                 val sum =
-                    stretched[prevRow + px] + stretched[prevRow + x] + stretched[prevRow + nx] +
-                    stretched[rowOffset + px] + stretched[idx] + stretched[rowOffset + nx] +
-                    stretched[nextRow + px] + stretched[nextRow + x] + stretched[nextRow + nx]
+                    (luma[prevRow + px].toInt() and 0xFF) +
+                    (luma[prevRow + x].toInt() and 0xFF) +
+                    (luma[prevRow + nx].toInt() and 0xFF) +
+                    (luma[rowOffset + px].toInt() and 0xFF) +
+                    (luma[idx].toInt() and 0xFF) +
+                    (luma[rowOffset + nx].toInt() and 0xFF) +
+                    (luma[nextRow + px].toInt() and 0xFF) +
+                    (luma[nextRow + x].toInt() and 0xFF) +
+                    (luma[nextRow + nx].toInt() and 0xFF)
                 val avg = sum / 9
-                val center = stretched[idx]
+                val center = luma[idx].toInt() and 0xFF
                 val sharpened = (center + ((center - avg) * 0.7f)).roundToInt().coerceIn(0, 255)
-                outPixels[idx] = Color.rgb(sharpened, sharpened, sharpened)
+                pixels[idx] = Color.rgb(sharpened, sharpened, sharpened)
             }
         }
 
         val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        out.setPixels(outPixels, 0, w, 0, 0, w, h)
+        out.setPixels(pixels, 0, w, 0, 0, w, h)
         return out
     }
 
     private fun saveTempJpeg(bitmap: Bitmap, prefix: String): String {
+        pruneStaleTempOcrFiles()
         val outFile = File.createTempFile(prefix, ".jpg", cacheDir)
         FileOutputStream(outFile).use { stream ->
             bitmap.compress(Bitmap.CompressFormat.JPEG, 95, stream)
             stream.flush()
         }
         return outFile.absolutePath
+    }
+
+    private fun pruneStaleTempOcrFiles(maxAgeMs: Long = 10 * 60 * 1000L) {
+        val cutoff = System.currentTimeMillis() - maxAgeMs
+        cacheDir.listFiles { file ->
+            file.isFile &&
+                file.name.endsWith(".jpg") &&
+                (file.name.startsWith("ocr_enhanced") || file.name.startsWith("ocr_roi")) &&
+                file.lastModified() < cutoff
+        }?.forEach { stale ->
+            stale.delete()
+        }
     }
 
     companion object {

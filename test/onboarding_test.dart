@@ -7,13 +7,46 @@ import 'package:purecheck/app.dart';
 import 'package:purecheck/core/constants/category_catalog.dart';
 import 'package:purecheck/core/theme/app_theme.dart';
 import 'package:purecheck/core/theme/theme_provider.dart';
+import 'package:purecheck/data/models/accuracy_flag.dart';
+import 'package:purecheck/data/models/ingredient_record.dart';
 import 'package:purecheck/data/models/parsed_scan_payload.dart';
 import 'package:purecheck/data/models/product_mode.dart';
+import 'package:purecheck/data/models/scan_analysis_result.dart';
 import 'package:purecheck/data/models/scan_request.dart';
 import 'package:purecheck/data/repositories/preferences_repository.dart';
+import 'package:purecheck/data/services/pipeline_interfaces.dart';
 import 'package:purecheck/features/scanner/widgets/edit_verify_sheet.dart';
 import 'package:purecheck/features/settings/providers/personal_avoid_provider.dart';
 import 'package:purecheck/features/settings/screens/settings_screen.dart';
+
+class _NoopLookup implements IngredientLookupSource {
+  @override
+  Future<List<IngredientRecord>> getIngredientsByType(ProductMode type) async =>
+      const [];
+
+  @override
+  Future<int> getIngredientCount() async => 0;
+}
+
+class _NoopHistory implements LocalHistoryRepository {
+  @override
+  Future<void> clearAllScans() async {}
+
+  @override
+  Future<void> deleteScan(int scanId) async {}
+
+  @override
+  Future<List<ScanAnalysisResult>> fetchAllScans() async => const [];
+
+  @override
+  Future<int> saveAccuracyFlag(AccuracyFlag flag) async => 1;
+
+  @override
+  Future<int> saveScan(ScanAnalysisResult result) async => 1;
+
+  @override
+  Future<void> updateProductName(int scanId, String productName) async {}
+}
 
 void main() {
   group('One-time Onboarding & Walkthrough', () {
@@ -23,7 +56,13 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final repo = PreferencesRepository(prefs);
 
-      await tester.pumpWidget(PureCheckApp(preferences: repo));
+      await tester.pumpWidget(
+        PureCheckApp(
+          preferences: repo,
+          lookupSource: _NoopLookup(),
+          historyRepository: _NoopHistory(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Page 0: Intro Welcome screen.
@@ -71,7 +110,13 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final repo = PreferencesRepository(prefs);
 
-      await tester.pumpWidget(PureCheckApp(preferences: repo));
+      await tester.pumpWidget(
+        PureCheckApp(
+          preferences: repo,
+          lookupSource: _NoopLookup(),
+          historyRepository: _NoopHistory(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Skip'));
