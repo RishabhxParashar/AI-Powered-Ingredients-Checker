@@ -297,6 +297,54 @@ class MlKitOcrService implements LocalOcrService {
     return filterRegionFromClassifications(orderedLines, smoothed);
   }
 
+  /// Formats positioned ML Kit OCR lines into the CSV schema consumed by
+  /// `ml_training/eval_real_ocr.py` (`sample_id,text,label,y_center,height,width,left`).
+  /// Leave `label` blank until manually annotated.
+  static String formatOcrLinesCsv(
+    String sampleId,
+    List<PositionedOcrLine> orderedLines, {
+    bool includeHeader = true,
+  }) {
+    final buffer = StringBuffer();
+    if (includeHeader) {
+      buffer.writeln('sample_id,text,label,y_center,height,width,left');
+    }
+    if (orderedLines.isEmpty) return buffer.toString();
+
+    double minLeft = orderedLines.first.box.left;
+    double maxRight = orderedLines.first.box.right;
+    double minTop = orderedLines.first.box.top;
+    double maxBottom = orderedLines.first.box.bottom;
+    for (final line in orderedLines) {
+      if (line.box.left < minLeft) minLeft = line.box.left;
+      if (line.box.right > maxRight) maxRight = line.box.right;
+      if (line.box.top < minTop) minTop = line.box.top;
+      if (line.box.bottom > maxBottom) maxBottom = line.box.bottom;
+    }
+    final totalW = math.max(1.0, maxRight - minLeft);
+    final totalH = math.max(1.0, maxBottom - minTop);
+
+    String escapeCsv(String raw) {
+      final escaped = raw.replaceAll('"', '""').replaceAll('\n', ' ');
+      return '"$escaped"';
+    }
+
+    for (final line in orderedLines) {
+      final yCenter = ((line.box.center.dy - minTop) / totalH).clamp(0.0, 1.0);
+      final height = (line.box.height / totalH).clamp(0.0, 1.0);
+      final width = (line.box.width / totalW).clamp(0.0, 1.0);
+      final left = ((line.box.left - minLeft) / totalW).clamp(0.0, 1.0);
+      buffer.writeln(
+        '${escapeCsv(sampleId)},${escapeCsv(line.text)},,'
+        '${yCenter.toStringAsFixed(4)},'
+        '${height.toStringAsFixed(4)},'
+        '${width.toStringAsFixed(4)},'
+        '${left.toStringAsFixed(4)}',
+      );
+    }
+    return buffer.toString();
+  }
+
   /// Pure helper turning line classifications into an [IngredientRegion].
   static IngredientRegion? filterRegionFromClassifications(
     List<PositionedOcrLine> orderedLines,

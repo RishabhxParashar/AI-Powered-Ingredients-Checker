@@ -152,5 +152,32 @@ void main() {
       expect(region!.lines, ['Wheat Flour, Palm Oil,', 'Contains Wheat.']);
       expect(region.roiBox, isNotNull);
     });
+
+    test('formatOcrLinesCsv emits escaped normalized rows for eval_real_ocr.py',
+        () {
+      const lines = [
+        PositionedOcrLine(
+          text: 'Ingredients: Oats, "Honey"',
+          box: Rect.fromLTWH(10, 20, 200, 40),
+        ),
+        PositionedOcrLine(
+          text: 'Contains Milk',
+          box: Rect.fromLTWH(10, 80, 100, 40),
+        ),
+      ];
+
+      final csv = MlKitOcrService.formatOcrLinesCsv('biscuit_01', lines);
+      final rows = csv.trim().split('\n');
+      expect(rows.length, 3);
+      expect(rows[0], 'sample_id,text,label,y_center,height,width,left');
+      expect(
+        rows[1],
+        '"biscuit_01","Ingredients: Oats, ""Honey""",,0.2000,0.4000,1.0000,0.0000',
+      );
+      expect(
+        rows[2],
+        '"biscuit_01","Contains Milk",,0.8000,0.4000,0.5000,0.0000',
+      );
+    });
   });
 }

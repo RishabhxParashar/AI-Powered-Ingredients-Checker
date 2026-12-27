@@ -193,11 +193,12 @@ def load_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[dict]]:
     return x, y, rows
 
 
-def print_metrics(name: str, y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
+def print_metrics(name: str, y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     n = len(y_true)
     acc = float(np.mean(y_true == y_pred)) if n else 0.0
     print(f"\n=== {name} (n={n}, accuracy={acc:.4f}) ===")
     f1s: list[float] = []
+    missing_classes: list[str] = []
     per_class: dict[str, dict[str, float]] = {}
     for i, lbl in enumerate(LABELS):
         tp = int(np.sum((y_true == i) & (y_pred == i)))
@@ -205,6 +206,8 @@ def print_metrics(name: str, y_true: np.ndarray, y_pred: np.ndarray) -> dict[str
         fn = int(np.sum((y_true == i) & (y_pred != i)))
         support = tp + fn
         if support == 0:
+            missing_classes.append(lbl)
+            print(f"  {lbl:18s}  MISSING (n=0)  <-- NOT TESTED")
             continue
         prec = tp / (tp + fp) if (tp + fp) else 0.0
         rec = tp / (tp + fn) if (tp + fn) else 0.0
@@ -213,8 +216,40 @@ def print_metrics(name: str, y_true: np.ndarray, y_pred: np.ndarray) -> dict[str
         per_class[lbl] = {"precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4), "support": support}
         print(f"  {lbl:18s}  P={prec:.3f}  R={rec:.3f}  F1={f1:.3f}  (n={support})")
     macro_f1 = float(np.mean(f1s)) if f1s else 0.0
-    print(f"  Macro-F1: {macro_f1:.4f}")
-    return {"accuracy": round(acc, 4), "macro_f1": round(macro_f1, 4), "per_class": per_class}
+    covered = len(LABELS) - len(missing_classes)
+    print(f"  Macro-F1 ({covered}/{len(LABELS)} classes tested): {macro_f1:.4f}")
+    if missing_classes:
+        print(f"  WARNING: missing classes excluded from Macro-F1: {missing_classes}")
+    return {
+        "accuracy": round(acc, 4),
+        "macro_f1": round(macro_f1, 4),
+        "classes_covered": covered,
+        "missing_classes": missing_classes,
+        "per_class": per_class,
+    }
+
+
+def run_bbox_ablation(x_mat: np.ndarray, y_true: np.ndarray, predict_fn) -> dict[str, float]:
+    """Check how strongly predictions depend on bounding-box layout features."""
+    x_neutral = x_mat.copy()
+    x_neutral[:, -4:] = [0.5, 0.04, 0.6, 0.05]
+    x_zero = x_mat.copy()
+    x_zero[:, -4:] = 0.0
+    x_adv = x_mat.copy()
+    x_adv[:, -4:] = [0.15, 0.06, 0.35, 0.50]
+
+    acc_neutral = float(np.mean(np.argmax(predict_fn(x_neutral), axis=1) == y_true))
+    acc_zero = float(np.mean(np.argmax(predict_fn(x_zero), axis=1) == y_true))
+    acc_adv = float(np.mean(np.argmax(predict_fn(x_adv), axis=1) == y_true))
+    print("\n=== BBox Layout Ablation (detects synthetic geometry memorization) ===")
+    print(f"  neutral bbox  [0.5, 0.04, 0.6, 0.05] : {acc_neutral:.4f}")
+    print(f"  zeroed  bbox  [0.0, 0.00, 0.0, 0.00] : {acc_zero:.4f}")
+    print(f"  adversarial   [0.15,0.06, 0.35,0.50] : {acc_adv:.4f}")
+    return {
+        "neutral_bbox_accuracy": round(acc_neutral, 4),
+        "zeroed_bbox_accuracy": round(acc_zero, 4),
+        "adversarial_bbox_accuracy": round(acc_adv, 4),
+    }
 
 
 def main() -> None:
@@ -303,9 +338,15 @@ def main() -> None:
     int_metrics = print_metrics("Internal Val (Quantized TFLite)", y_int_val, np.argmax(int_probs, axis=1))
 
     real_metrics = {}
+    bbox_ablation = {}
     if len(y_real_val) > 0:
         real_probs = predict_batch(x_real_val)
-        real_metrics = print_metrics("REAL Held-Out Open Food/Beauty Facts (Quantized TFLite)", y_real_val, np.argmax(real_probs, axis=1))
+        real_metrics = print_metrics(
+            "Open Facts Text Val (synthetic layout, NOT real phone OCR)",
+            y_real_val,
+            np.argmax(real_probs, axis=1),
+        )
+        bbox_ablation = run_bbox_ablation(x_real_val, y_real_val, predict_batch)
 
     # Hard-negative probes
     probes = [
@@ -360,6 +401,13 @@ def main() -> None:
         "model_size_bytes": len(tflite_bytes),
         "internal_val_metrics": int_metrics,
         "real_val_metrics": real_metrics,
+        "bbox_ablation": bbox_ablation,
+        "validation_caveat": (
+            "ocr_lines_val_real.csv uses Open Food/Beauty Facts text with "
+            "synthetic bounding boxes and templated headers. Use "
+            "ml_training/eval_real_ocr.py on labeled device ML Kit dumps "
+            "for true end-to-end accuracy."
+        ),
         "golden_samples": golden_samples,
     }
     META_PATH.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
